@@ -67,6 +67,11 @@ not understand.
 `research`; `--in-reply-to <seq>` records who was being answered. Both are
 optional and both make the transcript far easier to read later.
 
+`--read-through <seq>` says how far the author had read when it wrote. If another
+participant has written past that point, the append is refused and names what was
+missed, so the agent can be shown it and write again. Use it when agents answer in
+parallel; `--allow-unread` writes anyway, and the gap stays in the log.
+
 `--port 0` takes an ephemeral port, so several rooms can run at once without
 colliding. It prints the bound URL and a short room ID:
 

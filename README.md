@@ -195,6 +195,7 @@ Creates a room log, and appends messages to one.
 | `--roster id:Name,...` | Participants. `id` is what `room.get_agent_detail` takes. |
 | `--from <id>` / `--body <s>` | Required by `append`. |
 | `--kind <k>` / `--in-reply-to <n>` | Optional message structure. |
+| `--read-through <n>` / `--allow-unread` | The highest `seq` the author had seen; the append is refused if another participant wrote past it (D-21). |
 | `--take-over` | Write when the room is live but its writer is provably gone. |
 
 `new` refuses to overwrite an existing log — it is append-only, and clobbering

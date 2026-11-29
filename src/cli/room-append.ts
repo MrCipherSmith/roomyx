@@ -31,7 +31,7 @@ function pendingAppends(flags: FlagValues): AppendMessageOptions[] {
   if (bodySources > 1) throw new ArgError("Use one of --body or --body-file, not both.");
 
   if (envelopeSources === 1) {
-    const conflicting = ["from", "body", "body-file", "kind", "in-reply-to"].filter((f) => flags[f] !== undefined);
+    const conflicting = ["from", "body", "body-file", "kind", "in-reply-to", "read-through"].filter((f) => flags[f] !== undefined);
     if (conflicting.length > 0) {
       // An envelope says everything. Silently preferring one source is how a
       // body ends up in the log under a speaker nobody chose.
@@ -57,7 +57,11 @@ function pendingAppends(flags: FlagValues): AppendMessageOptions[] {
   if (inReplyTo !== undefined && (!Number.isInteger(inReplyTo) || inReplyTo < 1)) {
     throw new ArgError(`--in-reply-to must be a whole number of at least 1, not ${inReplyTo}.`);
   }
-  return [{ from, body, kind: kind as MessageEnvelope["kind"], inReplyTo }];
+  const readThrough = typeof flags["read-through"] === "number" ? flags["read-through"] : undefined;
+  if (readThrough !== undefined && (!Number.isInteger(readThrough) || readThrough < 0)) {
+    throw new ArgError(`--read-through must be a whole number of at least 0, not ${readThrough}.`);
+  }
+  return [{ from, body, kind: kind as MessageEnvelope["kind"], inReplyTo, readThrough }];
 }
 
 function readStdin(): string {
@@ -75,7 +79,7 @@ function bodyFromFile(file: string): string {
   return raw.replace(/\r?\n$/, "");
 }
 
-const ENVELOPE_KEYS = ["from", "body", "kind", "in_reply_to", "change"] as const;
+const ENVELOPE_KEYS = ["from", "body", "kind", "in_reply_to", "change", "read_through"] as const;
 
 /**
  * Parses one envelope, refusing keys that would silently vanish.
@@ -101,7 +105,7 @@ function envelopeFrom(text: string): AppendMessageOptions {
       throw new ArgError(`--json has an unknown key "${key}". Allowed: ${ENVELOPE_KEYS.join(", ")}.`);
     }
   }
-  const { from, body, kind, in_reply_to: inReplyTo, change } = envelope;
+  const { from, body, kind, in_reply_to: inReplyTo, change, read_through: readThrough } = envelope;
   if (typeof from !== "string" || from === "") throw new ArgError('--json needs a non-empty "from".');
   if (typeof body !== "string") throw new ArgError('--json needs a string "body".');
   if (kind !== undefined && (typeof kind !== "string" || !(MESSAGE_KINDS as readonly string[]).includes(kind))) {
@@ -109,6 +113,9 @@ function envelopeFrom(text: string): AppendMessageOptions {
   }
   if (inReplyTo !== undefined && (typeof inReplyTo !== "number" || !Number.isInteger(inReplyTo) || inReplyTo < 1)) {
     throw new ArgError('--json "in_reply_to" must be a whole number of at least 1.');
+  }
+  if (readThrough !== undefined && (typeof readThrough !== "number" || !Number.isInteger(readThrough) || readThrough < 0)) {
+    throw new ArgError('--json "read_through" must be a whole number of at least 0.');
   }
   // The change is passed through unexamined here and validated where the rule
   // lives (the log's own schema, imported by the writer). Re-checking its shape
@@ -124,6 +131,7 @@ function envelopeFrom(text: string): AppendMessageOptions {
     kind: kind as MessageEnvelope["kind"],
     inReplyTo: inReplyTo as number | undefined,
     change: change as MessageEnvelope["change"],
+    readThrough: readThrough as number | undefined,
   };
 }
 
@@ -179,6 +187,8 @@ export const roomAppend: Command = {
     many: { type: "boolean", describe: "Read a JSONL batch of envelopes from stdin; all of them or none" },
     kind: { type: "string", describe: "Message kind, e.g. challenge" },
     "in-reply-to": { type: "number", describe: "seq of the message replied to" },
+    "read-through": { type: "number", describe: "Highest seq the author had seen; refuses if others wrote past it (D-21)" },
+    "allow-unread": { type: "boolean", describe: "With --read-through: write even though the author missed messages" },
     "take-over": { type: "boolean", describe: "Write when the room is live but its writer is gone" },
     registry: REGISTRY_FLAG,
   },
@@ -297,7 +307,11 @@ export const roomAppend: Command = {
     // Parsed only after the refusal: an operator whose command is going to be
     // rejected should not be made to pipe a batch in first, and a reader that
     // blocks on stdin while holding a decision helps nobody.
-    const pending = pendingAppends(flags);
+    const allowUnread = flags["allow-unread"] === true;
+    if (allowUnread && flags["read-through"] === undefined && !flags.json && flags.many !== true) {
+      throw new ArgError("--allow-unread only qualifies --read-through; there is nothing to allow without it.");
+    }
+    const pending = pendingAppends(flags).map((options) => (allowUnread ? { ...options, allowUnread } : options));
 
     const displaced = takeOver || writerWasThere ? stateBefore(lease) : undefined;
     const takingOver = takeOver || writerWasThere;

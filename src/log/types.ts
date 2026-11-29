@@ -17,6 +17,8 @@ export interface MessageEnvelope {
   body: string;
   /** Present only on an edit message; see `EDIT_KINDS` and D-19. */
   change?: MessageChange;
+  /** The highest `seq` the author had seen when it wrote this message (D-21). */
+  read_through?: number;
 }
 
 export interface RosterEntry {
