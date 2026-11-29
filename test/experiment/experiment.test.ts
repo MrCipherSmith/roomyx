@@ -5,6 +5,11 @@ import { join } from "node:path";
 import { expand, loadManifest, ManifestError, MAX_CELLS } from "../../src/experiment/manifest";
 import { loadRoomLog } from "../../src/log/store";
 
+// Bun.YAML arrived in 1.2.21 and CI runs the 1.2.15 floor, where a YAML manifest
+// is refused with a message (asserted below) instead of parsed.
+const hasYaml = (globalThis as { Bun: { YAML?: unknown } }).Bun.YAML !== undefined;
+const yamlDescribe = hasYaml ? describe : describe.skip;
+
 const CLI = join(import.meta.dir, "..", "..", "src", "cli.ts");
 
 let dir: string;
@@ -37,7 +42,7 @@ variables:
   region: eu
 `;
 
-describe("experiment manifest", () => {
+yamlDescribe("experiment manifest", () => {
   test("expands the product of every list, times repeats, last axis fastest", () => {
     const { manifest: m, digest } = loadManifest(manifest(GRID));
     const cells = expand(m, digest);
@@ -75,7 +80,7 @@ describe("experiment manifest", () => {
   });
 });
 
-describe("roomyx experiment", () => {
+yamlDescribe("roomyx experiment", () => {
   test("plan writes nothing and says how many rooms", async () => {
     const path = manifest(GRID);
     const result = await run(["experiment", "plan", path]);
@@ -117,5 +122,14 @@ describe("roomyx experiment", () => {
     const result = await run(["experiment", "plan", manifest("name: x\n")]);
     expect(result.code).toBe(1);
     expect(result.stderr).toContain("goal");
+  });
+});
+
+describe("without YAML support", () => {
+  test("a .json manifest still expands, and a .yaml one says what it needs", () => {
+    const json = manifest(JSON.stringify({ name: "j", goal: "g", variables: { n: [1, 2] } }), "e.json");
+    const { manifest: m, digest } = loadManifest(json);
+    expect(expand(m, digest)).toHaveLength(2);
+    if (!hasYaml) expect(() => loadManifest(manifest("name: x\ngoal: g\n"))).toThrow(/Bun 1\.2\.21/);
   });
 });
