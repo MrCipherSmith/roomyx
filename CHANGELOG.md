@@ -23,6 +23,14 @@ releases that followed it are in
   when roomyx creates it, whether through `roomyx init` or by registering a room. A registry written by an older version stays loose until
   its next write replaces it; `chmod 600` it by hand to close the window sooner.
 
+### Fixed
+
+- **`bun run soak` finishes again.** It built its client without the room token the
+  server has required since 0.12, so the client never connected, no state poll
+  ever counted, and the harness waited for ever (it was never wired into CI for
+  that reason). It now sends the token, and fails after 30 seconds without a poll
+  (`--stall-seconds`) instead of hanging. The nightly stress run now includes it.
+
 ### Changed
 
 - **CI and the stress workflow declare `permissions: contents: read`.** They ran PR code

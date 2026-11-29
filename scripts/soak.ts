@@ -55,6 +55,7 @@ function arg(name: string, fallback: number): number {
 const POLLS = arg("polls", 6000);
 const INTERVAL = arg("interval", 20);
 const MESSAGE_EVERY = arg("message-every", 50);
+const STALL_MS = arg("stall-seconds", 30) * 1000;
 
 function renderableCount(): number {
   return (Renderable as unknown as { renderablesByNumber: Map<number, unknown> }).renderablesByNumber.size;
@@ -96,7 +97,7 @@ renderer.root.add(chat.node);
 
 let polls = 0;
 const client = new RoomClient(
-  { url: proxy.url, stateIntervalMs: INTERVAL, transcriptIntervalMs: INTERVAL },
+  { url: proxy.url, token: handle.token, stateIntervalMs: INTERVAL, transcriptIntervalMs: INTERVAL },
   {
     onStateUpdate: (state) => {
       polls += 1;
@@ -114,8 +115,20 @@ const samples: Sample[] = [];
 let seq = 0;
 const started = Date.now();
 
+let lastProgress = Date.now();
+let lastPolls = 0;
 while (polls < POLLS) {
   await new Promise((resolve) => setTimeout(resolve, 200));
+  // A client that never connects leaves `polls` at zero, and this loop used to
+  // wait on it for ever (the room token went unsent once the server began to
+  // require one). A stall is a failure, not a long soak.
+  if (polls !== lastPolls) {
+    lastPolls = polls;
+    lastProgress = Date.now();
+  } else if (Date.now() - lastProgress > STALL_MS) {
+    console.log(`SOAK FAIL — no state poll completed for ${STALL_MS / 1000}s (at poll ${polls}); the client is not connected`);
+    process.exit(1);
+  }
   await renderOnce();
 
   // A live room is not silent. One message per N polls keeps the transcript
