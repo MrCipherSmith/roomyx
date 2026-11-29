@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import type { z } from "zod";
 import { withLock } from "../lockfile";
 import { MAX_SEQ, MESSAGE_KINDS, writeMessageLineSchema } from "./schema";
-import type { GoalContract, MessageEnvelope, RosterEntry } from "./types";
+import type { ExperimentHeader, GoalContract, MessageEnvelope, RosterEntry } from "./types";
 
 /**
  * Thrown when a message would not survive its own reader. Separate from a
@@ -48,6 +48,7 @@ export interface CreateRoomLogOptions {
   criteria?: string;
   roster: RosterEntry[];
   threshold?: GoalContract["threshold"];
+  experiment?: ExperimentHeader;
 }
 
 export interface AppendMessageOptions {
@@ -80,7 +81,13 @@ export function createRoomLog(path: string, options: CreateRoomLogOptions): void
     threshold: options.threshold ?? { fail_below: 60, pass_at_or_above: 80 },
   };
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, JSON.stringify({ type: "state", goal_contract: goalContract, roster: options.roster }) + "\n");
+  const header = {
+    type: "state",
+    goal_contract: goalContract,
+    roster: options.roster,
+    ...(options.experiment ? { experiment: options.experiment } : {}),
+  };
+  writeFileSync(path, JSON.stringify(header) + "\n");
 }
 
 /**

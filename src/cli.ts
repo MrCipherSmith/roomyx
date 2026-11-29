@@ -11,6 +11,7 @@ import { personasCommand } from "./cli/personas";
 import { clientCommand } from "./cli/client";
 import { mcpCommand } from "./cli/mcp";
 import { skillsSync } from "./cli/skills";
+import { experimentNew, experimentPlan } from "./cli/experiment";
 import type { Command } from "./cli/shared";
 
 /**
@@ -39,6 +40,8 @@ const COMMANDS: Record<string, Command> = {
   client: clientCommand,
   mcp: mcpCommand,
   "skills sync": skillsSync,
+  "experiment plan": experimentPlan,
+  "experiment new": experimentNew,
 };
 
 /** package.json ships in the tarball (see `files`), so this resolves for an installed copy too. */

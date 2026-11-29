@@ -54,10 +54,26 @@ export const goalContractSchema = z.object({
 
 export const messageKindSchema = z.enum(MESSAGE_KINDS);
 
+/**
+ * D-22: which experiment cell this room is, recorded where it cannot be
+ * rewritten. Optional, so a header written by an earlier version still validates.
+ */
+export const experimentSchema = z.object({
+  name: z.string().min(1),
+  cell: z.number().int().min(0),
+  cells: z.number().int().min(1),
+  manifest_sha256: z.string().length(64),
+  variables: z.record(z.string(), z.union([z.string(), z.number(), z.boolean()])),
+  model: z.string().optional(),
+  seed: z.number().int().optional(),
+  repeat: z.number().int().min(0).optional(),
+});
+
 export const stateLineSchema = z.object({
   type: z.literal("state"),
   goal_contract: goalContractSchema,
   roster: z.array(rosterEntrySchema),
+  experiment: experimentSchema.optional(),
 });
 
 /**

@@ -73,6 +73,7 @@ export function loadRoomLog(path: string): { state: RoomState; messages: Message
     // The header is the room's ORIGINAL contract and the base every edit is
     // applied to; it is never reinterpreted as one of them.
     ...foldEdits({ goal_contract: headerResult.data.goal_contract, roster: headerResult.data.roster }, messages),
+    ...(headerResult.data.experiment ? { experiment: headerResult.data.experiment } : {}),
     // The reader knows which file it read; the state header does not carry it.
     log_path: path,
   };

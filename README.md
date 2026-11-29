@@ -212,6 +212,29 @@ stop it.
 stopped, or the lease it left has expired without being refreshed. It records
 the take-over in the log, naming whose lease it took.
 
+### `roomyx experiment plan <manifest>` / `roomyx experiment new <manifest> --out <dir>`
+
+Expands an experiment manifest into rooms — one per cell of the variable grid.
+
+```yaml
+name: pricing
+goal: "Pick a price for the {{tier}} tier"
+roster: [ada:Ada, ben]
+model: sonnet          # recorded, never called
+seed: 10               # a cell's seed is seed + its repeat
+repeats: 2
+variables:
+  tier: [free, pro]    # a list is a grid axis
+  region: eu           # a scalar is held constant
+```
+
+`plan` prints the cells and writes nothing; `new` writes one log per cell into
+`--out` and refuses, writing nothing, if any of them exists. Each log's header
+records the cell's variables, seed and the manifest's SHA-256 (`experiment`),
+which is what makes a finished room comparable with its siblings. roomyx does
+not run agents — a dispatcher runs each room. A grid over 500 cells is refused.
+YAML needs Bun 1.2.21 or newer; a `.json` manifest works everywhere.
+
 ### `roomyx room delta <log> --for <id>` / `roomyx room commands <log>` / `roomyx room ack <log> <id>`
 
 What a dispatcher needs from a room that is already running. All three read the
