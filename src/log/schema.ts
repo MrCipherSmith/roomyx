@@ -95,6 +95,9 @@ const messageLineShape = z.object({
   kind: messageKindSchema.optional(),
   body: z.string(),
   change: messageChangeSchema.optional(),
+  // D-21: the highest `seq` the author had seen when it wrote this. Optional, so
+  // every line written by an earlier version still validates.
+  read_through: z.number().int().min(0).optional(),
 });
 
 /**

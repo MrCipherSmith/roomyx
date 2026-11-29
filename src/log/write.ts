@@ -11,6 +11,13 @@ import type { GoalContract, MessageEnvelope, RosterEntry } from "./types";
  */
 export class LogWriteError extends Error {}
 
+/**
+ * Thrown when an author wrote without having seen what other participants had
+ * already said. A refusal the caller can act on — re-read, then write again — and
+ * not a malformed envelope, so it is its own class.
+ */
+export class UnreadMessagesError extends LogWriteError {}
+
 /** The legal kinds, for an error message that says what to write instead. */
 export const LEGAL_KINDS = MESSAGE_KINDS.join(", ");
 
@@ -50,6 +57,15 @@ export interface AppendMessageOptions {
   inReplyTo?: number;
   /** Required by the edit kinds, refused on everything else — enforced by the schema. */
   change?: MessageEnvelope["change"];
+  /**
+   * The highest `seq` the author had seen (D-21). When given, the append is
+   * refused if another participant wrote something past it, unless `allowUnread`.
+   * Left out, nothing is checked: the gate is for a dispatcher that can say what
+   * it showed the agent, and it must not break one that cannot.
+   */
+  readThrough?: number;
+  /** Write despite unread messages; the gap is still recorded in `read_through`. */
+  allowUnread?: boolean;
 }
 
 /** Refuses to overwrite: a room log is append-only, and clobbering one loses a session. */
@@ -149,6 +165,9 @@ export function appendMessages(
     const base = nextSeq(path);
     const built = batch.map((options, index) => buildMessage(base + index, options));
     for (const message of built) validate(message);
+    // Against the log as it was BEFORE this batch: the messages of one batch are
+    // posted together and none of them is "unread" by another (D-21).
+    checkRead(path, base, batch);
     // All-or-nothing covers every failure this function can SEE: a bad envelope
     // in the batch throws before the first byte. It does NOT cover an I/O failure
     // partway through the appends below — a full disk or a signal mid-loop leaves
@@ -189,7 +208,41 @@ function buildMessage(seq: number, options: AppendMessageOptions): MessageEnvelo
     ...(options.kind ? { kind: options.kind } : {}),
     ...(options.inReplyTo !== undefined ? { in_reply_to: options.inReplyTo } : {}),
     ...(options.change !== undefined ? { change: options.change } : {}),
+    ...(options.readThrough !== undefined ? { read_through: options.readThrough } : {}),
   };
+}
+
+/**
+ * D-21: refuses a message written without sight of what others had already said.
+ *
+ * Parallel agents fail on integration because each answers the round it was
+ * shown while a sibling's message lands in the meantime. The dispatcher knows
+ * what it showed each agent, the log knows what exists; this is the one place
+ * both are present, under the same lock that allocates `seq`.
+ */
+function checkRead(path: string, base: number, batch: AppendMessageOptions[]): void {
+  if (batch.every((options) => options.readThrough === undefined)) return;
+  const recorded: { seq: number; from: string }[] = [];
+  for (const line of readFileSync(path, "utf8").split("\n").slice(1)) {
+    if (line.trim().length === 0) continue;
+    const parsed = JSON.parse(line) as { seq?: unknown; from?: unknown };
+    if (typeof parsed.seq === "number" && typeof parsed.from === "string") recorded.push({ seq: parsed.seq, from: parsed.from });
+  }
+  for (const options of batch) {
+    const through = options.readThrough;
+    if (through === undefined) continue;
+    if (through >= base) {
+      throw new LogWriteError(`read-through ${through} is past the end of the log (last seq ${base - 1}): nobody can have read what does not exist yet`);
+    }
+    if (options.allowUnread === true) continue;
+    const unread = recorded.filter((m) => m.seq > through && m.from !== options.from);
+    if (unread.length > 0) {
+      const list = unread.map((m) => `#${m.seq} (${m.from})`).join(", ");
+      throw new UnreadMessagesError(
+        `${options.from} has read through #${through}, but ${list} came after. Show ${options.from} what it missed and write again, or pass --allow-unread to write anyway.`,
+      );
+    }
+  }
 }
 
 function validate(message: MessageEnvelope & { type: "message" }): void {

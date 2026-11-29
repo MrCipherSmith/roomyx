@@ -347,3 +347,52 @@ describe("roomyx room append", () => {
     expect(readFileSync(log, "utf8")).toBe(before);
   }, 20000);
 });
+
+describe("roomyx room append --read-through (D-21)", () => {
+  async function seeded(): Promise<string> {
+    dir = mkdtempSync(join(tmpdir(), "roomyx-room-read-"));
+    const log = join(dir, "room.jsonl");
+    await run(["room", "new", log, "--goal", "g", "--roster", "a:A,b:B"]);
+    await run(["room", "append", log, "--from", "a", "--body", "one"]);
+    return log;
+  }
+
+  test("refuses a stale author, says what was missed, and leaves the log alone", async () => {
+    const log = await seeded();
+    const before = readFileSync(log, "utf8");
+    const { stderr, code } = await run(["room", "append", log, "--from", "b", "--body", "late", "--read-through", "0"]);
+    expect(code).toBe(1);
+    expect(stderr).toContain("#1 (a)");
+    expect(stderr).toContain("--allow-unread");
+    expect(readFileSync(log, "utf8")).toBe(before);
+  }, 20000);
+
+  test("an up-to-date author writes and the position lands in the log", async () => {
+    const log = await seeded();
+    const { code } = await run(["room", "append", log, "--from", "b", "--body", "ok", "--read-through", "1"]);
+    expect(code).toBe(0);
+    const last = JSON.parse(readFileSync(log, "utf8").trim().split("\n").pop() as string);
+    expect(last.read_through).toBe(1);
+  }, 20000);
+
+  test("--allow-unread writes a stale message, and refuses to stand alone", async () => {
+    const log = await seeded();
+    const forced = await run(["room", "append", log, "--from", "b", "--body", "blind", "--read-through", "0", "--allow-unread"]);
+    expect(forced.code).toBe(0);
+    const alone = await run(["room", "append", log, "--from", "b", "--body", "x", "--allow-unread"]);
+    expect(alone.code).toBe(1);
+    expect(alone.stderr).toContain("--read-through");
+  }, 20000);
+
+  test("a --many batch carries read_through per envelope and is refused whole when one is stale", async () => {
+    const log = await seeded();
+    const before = readFileSync(log, "utf8");
+    const batch = [
+      JSON.stringify({ from: "a", body: "fine", read_through: 1 }),
+      JSON.stringify({ from: "b", body: "stale", read_through: 0 }),
+    ].join("\n");
+    const refused = await run(["room", "append", log, "--many"], undefined, { stdin: batch });
+    expect(refused.code).toBe(1);
+    expect(readFileSync(log, "utf8")).toBe(before);
+  }, 20000);
+});

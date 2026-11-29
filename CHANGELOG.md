@@ -23,6 +23,16 @@ releases that followed it are in
   when roomyx creates it, whether through `roomyx init` or by registering a room. A registry written by an older version stays loose until
   its next write replaces it; `chmod 600` it by hand to close the window sooner.
 
+### Added
+
+- **`roomyx room append --read-through <seq>`: refuse a message written without seeing the others.**
+  Parallel agents each answer the round they were shown while a sibling's message
+  lands, and integration fails. The dispatcher says how far the author had read;
+  if another participant wrote past that, the append is refused, names what was
+  missed, and writes nothing (`--allow-unread` writes anyway; the position is kept
+  in the message as `read_through`). Optional everywhere, so a dispatcher that
+  cannot say what it showed is unaffected. Decision D-21.
+
 ### Fixed
 
 - **`bun run soak` finishes again.** It built its client without the room token the
