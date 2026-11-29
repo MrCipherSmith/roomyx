@@ -7,7 +7,8 @@ name: Stress
 # Every PR runs the cheap, deterministic half: the fuzzer at a fixed seed (a
 # failing case replays with the same --seed) and the replay of every archived
 # room log through the real TUI. The nightly run repeats the fuzzer on a fresh
-# seed. The soak is not wired in: it did not finish in over an hour locally.
+# seed, and a short soak (about two minutes). The soak is nightly only: it is
+# the one slow tool, and it needs no PR to be a regression signal.
 
 on:
   pull_request:
@@ -34,6 +35,9 @@ jobs:
         run: |
           echo "seed=${{ github.run_number }}"
           bun scripts/fuzz-log.ts --cases 20000 --seed "${{ github.run_number }}"
+      - name: Soak the client and the server
+        if: github.event_name != 'pull_request'
+        run: bun scripts/soak.ts --polls 6000
       - name: Replay archived room logs
         run: |
           set -e
