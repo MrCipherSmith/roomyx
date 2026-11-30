@@ -1,9 +1,11 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import type { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { ResourceUpdatedNotificationSchema } from "@modelcontextprotocol/sdk/types.js";
 import { roomTransport } from "../room-token";
 import type { MessageEnvelope, RoomState } from "../log/types";
 import type { TranscriptPage } from "../server/tools/get-transcript";
 import type { OwnerCommandResult } from "../server/index";
+import { LOG_RESOURCE_URI } from "../server/index";
 
 export type ConnectionStatus = "connecting" | "connected" | "disconnected";
 
@@ -26,6 +28,15 @@ export interface RoomClientOptions {
   stateIntervalMs?: number;
   /** How often to poll room.get_transcript. */
   transcriptIntervalMs?: number;
+  /**
+   * Ask the room to say when its log grows, instead of asking it every second
+   * (D-23). On by default and harmless against a room that cannot: the client
+   * checks what the server advertises and polls exactly as before when it does
+   * not, or when the subscription is refused.
+   */
+  subscribe?: boolean;
+  /** How often to poll anyway while subscribed — a backstop for a missed notification, not the mechanism. */
+  subscribedPollMs?: number;
 }
 
 export interface RoomClientEvents {
@@ -70,9 +81,12 @@ async function endSession(
 }
 
 /**
- * Polls a roomyx MCP server over HTTP for state and transcript updates.
- * Deliberately polling, not a push subscription — mirrors the server's own
- * "re-read on every call, no fs-watch" simplicity (see roomyx/README.md).
+ * Follows a roomyx MCP server over HTTP for state and transcript updates.
+ *
+ * Polls, and — when the server says it can (D-23) — also subscribes to
+ * `room://log` and polls the moment it is told the log grew, which turns the
+ * poll into a backstop. Polling stays the mechanism that works against every
+ * server, so a missing or refused subscription costs latency, never correctness.
  * Tracks `since_seq` locally so a reconnect never re-delivers old messages.
  */
 export class RoomClient {
@@ -80,6 +94,8 @@ export class RoomClient {
   private readonly token: string | undefined;
   private readonly stateIntervalMs: number;
   private readonly transcriptIntervalMs: number;
+  private readonly subscribe: boolean;
+  private readonly subscribedPollMs: number;
   private readonly events: RoomClientEvents;
 
   private client: Client | undefined;
@@ -90,6 +106,18 @@ export class RoomClient {
   private stateTimer: ReturnType<typeof setTimeout> | undefined;
   private transcriptTimer: ReturnType<typeof setTimeout> | undefined;
   private reconnectTimer: ReturnType<typeof setTimeout> | undefined;
+  /** This connection has a live subscription, so the polls are a backstop rather than the mechanism. */
+  private pushed = false;
+  /**
+   * A poll is on the wire / a notification arrived while it was. The second is
+   * what keeps a wake from starting a second loop beside the first — the
+   * doubling this class's `generation` exists to prevent — by making the running
+   * loop come round again at once instead.
+   */
+  private stateBusy = false;
+  private transcriptBusy = false;
+  private stateWake = false;
+  private transcriptWake = false;
   private backoffMs: number;
   /**
    * Bumped on every disconnect. Each poll loop captures the generation it was
@@ -110,6 +138,8 @@ export class RoomClient {
     this.token = options.token;
     this.stateIntervalMs = options.stateIntervalMs ?? 3000;
     this.transcriptIntervalMs = options.transcriptIntervalMs ?? 1000;
+    this.subscribe = options.subscribe ?? true;
+    this.subscribedPollMs = options.subscribedPollMs ?? 15_000;
     this.backoffMs = this.transcriptIntervalMs;
     this.events = events;
   }
@@ -178,12 +208,55 @@ export class RoomClient {
       this.backoffMs = this.transcriptIntervalMs;
       this.setStatus("connected");
       const generation = this.generation;
+      this.stateBusy = this.transcriptBusy = this.stateWake = this.transcriptWake = false;
+      // Subscribed BEFORE the first poll: a message landing between the two would
+      // otherwise be seen by neither.
+      this.pushed = await this.trySubscribe(client, generation);
+      if (this.isStale(generation)) return;
       this.pollState(generation);
       this.pollTranscript(generation);
     } catch {
       this.setStatus("disconnected");
       this.scheduleConnect(this.backoffMs);
       this.backoffMs = Math.min(this.backoffMs * 2, MAX_BACKOFF_MS);
+    }
+  }
+
+  /**
+   * Subscribes to "the log grew". Any failure is "not subscribed", never a lost
+   * connection: an older room has no such resource, and the polls still work.
+   */
+  private async trySubscribe(client: Client, generation: number): Promise<boolean> {
+    if (!this.subscribe || client.getServerCapabilities()?.resources?.subscribe !== true) return false;
+    try {
+      client.setNotificationHandler(ResourceUpdatedNotificationSchema, (notification) => {
+        if (notification.params.uri === LOG_RESOURCE_URI) this.wake(generation);
+      });
+      await client.subscribeResource({ uri: LOG_RESOURCE_URI });
+      // The slow backstop must not make a dead server slow to notice. A transport
+      // error (the push stream dropped) brings a real request forward; that request
+      // is what fails, and the existing poll path turns it into a disconnect.
+      client.onerror = () => this.wake(generation);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /** Brings the next poll of each loop forward to now. State rides along because an edit arrives as a message. */
+  private wake(generation: number): void {
+    if (this.isStale(generation)) return;
+    if (this.transcriptBusy) this.transcriptWake = true;
+    else if (this.transcriptTimer !== undefined) {
+      clearTimeout(this.transcriptTimer);
+      this.transcriptTimer = undefined;
+      this.pollTranscript(generation);
+    }
+    if (this.stateBusy) this.stateWake = true;
+    else if (this.stateTimer !== undefined) {
+      clearTimeout(this.stateTimer);
+      this.stateTimer = undefined;
+      this.pollState(generation);
     }
   }
 
@@ -244,8 +317,13 @@ export class RoomClient {
 
   private pollState(generation: number): void {
     if (this.isStale(generation)) return;
+    this.stateTimer = undefined;
+    this.stateBusy = true;
     const again = () => {
-      this.stateTimer = setTimeout(() => this.pollState(generation), this.stateIntervalMs);
+      this.stateBusy = false;
+      const delay = this.stateWake ? 0 : this.pushed ? this.subscribedPollMs : this.stateIntervalMs;
+      this.stateWake = false;
+      this.stateTimer = setTimeout(() => this.pollState(generation), delay);
     };
     this.callTool<RoomState>("room.get_state", {})
       .then((state) => {
@@ -263,8 +341,13 @@ export class RoomClient {
 
   private pollTranscript(generation: number): void {
     if (this.isStale(generation)) return;
+    this.transcriptTimer = undefined;
+    this.transcriptBusy = true;
     const again = () => {
-      this.transcriptTimer = setTimeout(() => this.pollTranscript(generation), this.transcriptIntervalMs);
+      this.transcriptBusy = false;
+      const delay = this.transcriptWake ? 0 : this.pushed ? this.subscribedPollMs : this.transcriptIntervalMs;
+      this.transcriptWake = false;
+      this.transcriptTimer = setTimeout(() => this.pollTranscript(generation), delay);
     };
     // No `limit`: the poll asks for what has arrived since the last one, which is
     // normally nothing to a couple of messages. The server's default only

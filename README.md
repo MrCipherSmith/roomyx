@@ -443,6 +443,13 @@ this client cannot read. Without a token the room answers 401, which the client
 reports as `disconnected` — so it says so in one line rather than leaving that to
 look like a room that is not running.
 
+**Live updates.** A running room tells the client when its log grows (an MCP
+resource subscription to `room://log`, D-23), and the client fetches at once; its
+polls drop to one every 15 seconds as a backstop. Against a room that cannot
+subscribe — an older roomyx — the client polls every second, as before. The
+notification carries no message text, so nothing a subscriber learns is more than
+`room.get_transcript` would have told it.
+
 **Read-only mode.** `--open` and `--archive` load a finished log once — no
 server, no polling, no reconnect. Scrolling, per-participant filtering, search,
 export and help behave exactly as in a live room; the owner command does not
@@ -630,7 +637,7 @@ seconds and asserts a state.
 
 `scripts/soak.ts` compresses the clock by poll count rather than by wall time —
 the 2.7-hour death is 3275 state polls, which at a 20 ms interval is sixty-five
-seconds — and drives a real `ChatView` and a real `RoomClient` against a real
+seconds — and drives a real `ChatView` and a real `RoomClient` (polling only — `subscribe: false`, since the poll count is what it compresses) against a real
 `roomyx serve`, through a proxy that counts every request. It reports **trends**,
 not thresholds: a threshold has to be guessed and is wrong on someone else's
 machine, while "the renderable count grew with the transcript and not with the
