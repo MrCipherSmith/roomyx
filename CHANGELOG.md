@@ -15,6 +15,8 @@ releases that followed it are in
 
 ## [Unreleased]
 
+## [0.12.3] — 2026-11-30
+
 ### Security
 
 - **The room registry, which holds each room's token, is now written 0600.** It was
