@@ -95,7 +95,8 @@ describe("a persistent fault does not accelerate the client", () => {
       // error this measures, and the rate assertions would hold while testing a
       // reconnect loop against a 401 instead of against a failing tool.
       client = new RoomClient(
-        { url: proxy.url, token: handle.token, stateIntervalMs: 100, transcriptIntervalMs: 100 },
+        // Unsubscribed: this measures the poll loops, which a subscription slows to a backstop.
+        { url: proxy.url, token: handle.token, stateIntervalMs: 100, transcriptIntervalMs: 100, subscribe: false },
         {},
       );
       client.start();

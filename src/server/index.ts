@@ -1,8 +1,11 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { SubscribeRequestSchema, UnsubscribeRequestSchema } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
+import type { LogWatcher } from "./log-watcher";
 import { getStateTool } from "./tools/get-state";
 import { OWNER_COMMAND_KINDS, OwnerCommandQueue } from "./owner-queue";
 import type { OwnerCommand, OwnerCommandEnvelope, OwnerCommandKind } from "./owner-queue";
+import { loadRoomLog } from "../log/store";
 import { getTranscriptTool } from "./tools/get-transcript";
 import { getAgentDeltaTool } from "./tools/get-agent-delta";
 import { getAgentDetailTool } from "./tools/get-agent-detail";
@@ -33,7 +36,18 @@ export interface OwnerCommandResult {
   reason?: string;
 }
 
+/** The one resource a client can subscribe to: "the log grew, ask again" (D-23). */
+export const LOG_RESOURCE_URI = "room://log";
+
 export interface RoomMcpServerOptions {
+  /**
+   * Shared by every session of one room. Present, the server advertises
+   * `resources.subscribe` and pushes `notifications/resources/updated` for
+   * `room://log` when the log grows; absent, it advertises nothing and a client
+   * polls as it always did. Optional for the same reason `ownerQueue` is: a unit
+   * test or an embedder can build a server without one.
+   */
+  logWatcher?: LogWatcher;
   /**
    * The room's owner-command queue, shared by every session.
    *
@@ -248,6 +262,53 @@ export function createRoomMcpServer(logPath: string, options: RoomMcpServerOptio
       return { content: [{ type: "text", text: JSON.stringify({ acked: true, id }) }] };
     },
   );
+
+  const watcher = options.logWatcher;
+  if (watcher !== undefined) {
+    // Before any handler: the SDK refuses to set a subscribe handler for a
+    // capability that was not declared.
+    server.server.registerCapabilities({ resources: { subscribe: true } });
+    let subscribed = false;
+    let stopListening: (() => void) | undefined;
+    const listen = () => {
+      stopListening ??= watcher.on(() => {
+        if (subscribed) void server.server.sendResourceUpdated({ uri: LOG_RESOURCE_URI }).catch(() => undefined);
+      });
+    };
+    server.server.setRequestHandler(SubscribeRequestSchema, async ({ params }) => {
+      if (params.uri !== LOG_RESOURCE_URI) throw new Error(`Only ${LOG_RESOURCE_URI} can be subscribed to, not "${params.uri}".`);
+      subscribed = true;
+      listen();
+      return {};
+    });
+    server.server.setRequestHandler(UnsubscribeRequestSchema, async ({ params }) => {
+      if (params.uri === LOG_RESOURCE_URI) subscribed = false;
+      return {};
+    });
+    // The session going away is what releases the watcher; without this a room
+    // keeps a descriptor open for every client that ever subscribed.
+    const previousOnClose = server.server.onclose;
+    server.server.onclose = () => {
+      stopListening?.();
+      stopListening = undefined;
+      previousOnClose?.();
+    };
+
+    server.registerResource(
+      "log",
+      LOG_RESOURCE_URI,
+      {
+        title: "Room log position",
+        description:
+          "The highest seq in the log. Subscribe to be told when it moves, then read room.get_transcript; " +
+          "the notification carries no message text.",
+        mimeType: "application/json",
+      },
+      async (uri) => ({
+        contents: [{ uri: uri.href, text: JSON.stringify({ last_seq: loadRoomLog(logPath).messages.reduce((max, m) => Math.max(max, m.seq), 0) }) }],
+      }),
+    );
+  }
 
   server.registerResource(
     "owner-queue",

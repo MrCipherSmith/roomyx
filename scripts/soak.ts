@@ -97,7 +97,7 @@ renderer.root.add(chat.node);
 
 let polls = 0;
 const client = new RoomClient(
-  { url: proxy.url, token: handle.token, stateIntervalMs: INTERVAL, transcriptIntervalMs: INTERVAL },
+  { url: proxy.url, token: handle.token, stateIntervalMs: INTERVAL, transcriptIntervalMs: INTERVAL, subscribe: false },
   {
     onStateUpdate: (state) => {
       polls += 1;

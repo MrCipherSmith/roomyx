@@ -1,4 +1,5 @@
 import { createRoomMcpServer } from "./index";
+import { LogWatcher } from "./log-watcher";
 import { OwnerCommandQueue } from "./owner-queue";
 import type { RoomMcpServerOptions } from "./index";
 import { serveMcpOverHttp } from "./http-transport";
@@ -81,9 +82,11 @@ export async function serve(logPath: string, options: ServeOptions): Promise<Ser
   // worthless.
   const token = mintRoomToken();
 
-  const handle = await serveMcpOverHttp({
+  const logWatcher = new LogWatcher(logPath);
+
+  const bound = await serveMcpOverHttp({
     createMcpServer: () =>
-      createRoomMcpServer(logPath, { onOwnerCommand: options.onOwnerCommand, ownerQueue }),
+      createRoomMcpServer(logPath, { onOwnerCommand: options.onOwnerCommand, ownerQueue, logWatcher }),
     commandLabel: "roomyx serve",
     defaultPort: 4319,
     port: options.port,
@@ -91,6 +94,14 @@ export async function serve(logPath: string, options: ServeOptions): Promise<Ser
     acknowledgeNonLoopback: options.acknowledgeNonLoopback,
     requiredToken: token,
   });
+  // The watcher goes down with the transport, on every path that closes it.
+  const handle: McpHttpTransportHandle = {
+    ...bound,
+    close: async () => {
+      logWatcher.close();
+      await bound.close();
+    },
+  };
 
   // The lease is held by the process that has a dispatcher, which is this one —
   // a server with no dispatcher is an observer, and holding a lease would claim

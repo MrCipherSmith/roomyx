@@ -25,6 +25,16 @@ releases that followed it are in
 
 ### Added
 
+- **A room tells its clients when the log grows, instead of each client asking every second.**
+  The room server now advertises `resources.subscribe` and sends
+  `notifications/resources/updated` for a new resource, `room://log`, when the log
+  gets longer — however it got longer, including a message appended by another
+  process. `roomyx-client` subscribes and fetches the moment it is told; its polls
+  become a 15-second backstop. One file check per room replaces one
+  `room.get_transcript` per client per second. Against a room that cannot
+  subscribe (an older roomyx, or a refused subscription) the client polls exactly
+  as before. Decision D-23.
+
 - **`roomyx experiment plan` / `roomyx experiment new`: an experiment manifest and a grid of rooms.**
   A `.yaml` (or `.json`) manifest names the goal, roster, model, seed and
   variables; every list-valued variable is a grid axis, `repeats` multiplies it,
