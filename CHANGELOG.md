@@ -25,6 +25,16 @@ releases that followed it are in
 
 ### Added
 
+- **`roomyx experiment plan` / `roomyx experiment new`: an experiment manifest and a grid of rooms.**
+  A `.yaml` (or `.json`) manifest names the goal, roster, model, seed and
+  variables; every list-valued variable is a grid axis, `repeats` multiplies it,
+  and `{{name}}` in the goal takes the cell's value. `plan` prints the rooms
+  without writing; `new --out <dir>` creates one log per cell, each header
+  recording its variables, seed and the manifest's digest (`experiment`, an
+  optional header field, so older logs and readers are unaffected). roomyx still
+  does not run agents: a dispatcher runs each room. YAML needs Bun 1.2.21 or
+  newer (the floor in `engines` is unchanged; use `.json` below it). Decision D-22.
+
 - **`roomyx room append --read-through <seq>`: refuse a message written without seeing the others.**
   Parallel agents each answer the round they were shown while a sibling's message
   lands, and integration fails. The dispatcher says how far the author had read;

@@ -1,4 +1,7 @@
-import type { MessageChange } from "./schema";
+import type { z } from "zod";
+import type { experimentSchema, MessageChange } from "./schema";
+
+export type ExperimentHeader = z.infer<typeof experimentSchema>;
 
 export interface MessageEnvelope {
   seq: number;
@@ -43,6 +46,8 @@ export interface GoalContract {
 export interface RoomState {
   goal_contract: GoalContract;
   roster: RosterEntry[];
+  /** The experiment cell this room was created as, when it was (D-22). */
+  experiment?: ExperimentHeader;
   /**
    * The log this server is serving, absolute.
    *
