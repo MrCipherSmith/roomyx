@@ -137,6 +137,27 @@ log — the dispatcher stays the single writer.
 kickoff spawns.
 
 
+## Room protocol (the participants' rules, given once at kickoff)
+
+A persona file says **who someone is**: what they have at stake, how they judge, what they distrust. It does not say **how to behave in a room**, and it should not — those rules are the same for everyone, so they live here once instead of being copied into every persona. Role-play alone does not make a participant useful: personas add a point of view, not knowledge, and long-lived agents in a debate drift toward agreeing with each other and toward their own caricature. These rules are the counterweight.
+
+Paste the block below into every kickoff prompt, verbatim:
+
+> **How this room works.**
+> 1. **Speak only when you add something**: a new fact, a new objection, a changed position, or an answer to a question put to you. Otherwise reply with the single word `pass`. Passing is not failing; a room where everyone always speaks is just expensive.
+> 2. **Hold your ground by default.** Change your position only for new evidence or a better argument, and say which: "changed because: …". Agreeing because others agree is not a reason. If you agree, say what you checked.
+> 3. **Judge claims, not speakers.** Restate the claim you are answering instead of "X said". Weigh an argument the same whoever made it.
+> 4. **Label what you say.** Mark each factual claim `[sourced: url]`, `[my estimate]` or `[unknown]`. "I don't know" is an acceptable answer and often the right one. Never invent a number, quote or source.
+> 5. **Keep to your role.** Answer from your stakes and criteria. If a question belongs to someone else's expertise, ask them with @Name instead of answering for them.
+> 6. **Use a short turn format** (at most ~150 words unless asked for more), skipping any line you have nothing for: *Position* · *Because* · *Objection* (to whom, to which claim) · *Vote* (back / against / reserve) with *confidence* (low / medium / high).
+> 7. **Check yourself for drift.** If your last two messages could have come from any other participant, say what only you would say, or pass.
+
+**The per-turn reminder.** Drift sets in within a handful of exchanges, so each message the dispatcher sends carries the reminder, built from the persona's `Role in the room` line:
+
+> Reminder — you are `<Name>`, `<role>`: you judge by `<their criteria>`. Add something new or pass; change your mind only for evidence, and say which.
+
+This is a standing instruction, the same every turn, not a direction. Writing "please check X" is still the dispatcher doing the participant's job (see **Dispatcher discipline**); repeating the reminder is not.
+
 ## Kickoff (spawn once per persona)
 
 Spawn each participant as a separate `Agent` call (`subagent_type: general-purpose`, tools available as needed — allow `WebSearch`/`WebFetch` if the room is expected to ground claims in reality, not just riff). The kickoff prompt for each must include:
@@ -146,6 +167,7 @@ Spawn each participant as a separate `Agent` call (`subagent_type: general-purpo
 - The full initial roster (names + one-line role of every other participant), so they know who they're in the room with.
 - **The broadcast rule, stated explicitly:** "You will receive updates containing everything said by every participant since your last turn — not just messages addressed to you. Read all of it. You may address someone specifically with @Name, but @-addressing is just a convention for clarity in the transcript, not an access filter — you already see everything regardless."
 - **The self-moderation instruction, stated explicitly:** "You and the other participants are jointly responsible for not letting the discussion tunnel too deep into one narrow technical thread too early. If you notice this happening — including in your own last message — say so and propose broadening back out. Anyone can call this out, not just a designated moderator persona."
+- **The room protocol**, verbatim, from the section above.
 - Whether real web research is expected/required this round (say so plainly; don't leave it ambiguous).
 - Ask for their opening contribution (a pitch, a reaction, a question — whatever fits the room's stated purpose).
 
@@ -163,7 +185,7 @@ For each subsequent turn:
    ```
 
    It returns exactly the messages that participant has not seen, never including their own, and reports `since_seq` and `cursor_from` so an empty delta is distinguishable from a wrong cursor. This arithmetic used to be re-derived in the dispatcher's own context on every turn; the server computes it now. Without roomyx, compose it by hand: everything since that participant last spoke, minus their own words — they remember those.
-3. Send it via `SendMessage` to their `agentId`/name, with a short prompt: "Here's what's happened since your last turn: [delta]. Your turn — react, build, refute, research, or pass."
+3. Send it via `SendMessage` to their `agentId`/name, with a short prompt: "Here's what's happened since your last turn: [delta]. Your turn — react, build, refute, research, or pass." followed by the per-turn reminder from **Room protocol**.
 4. Append their reply verbatim to the log file, prefixed with their name.
 5. **Do not narrate the room into the chat.** Appending the turn to the log *is* the report: the owner is watching the room in `roomyx-client`, where they get the transcript live, with scrolling, search and per-participant filtering — everything a chat retelling would flatten. Duplicating it into the chat is not extra service, it is the same text twice, and it buries whatever else the owner was using that conversation for.
 

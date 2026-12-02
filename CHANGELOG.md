@@ -15,6 +15,10 @@ releases that followed it are in
 
 ## [Unreleased]
 
+### Changed
+
+- **The `startup-room` skill now carries a room protocol, and five personas are rewritten to match.** Participants get seven standing rules at kickoff (speak only when adding something, otherwise `pass`; change position only for new evidence and say which; judge claims, not speakers; label sources; stay in role; a short turn format; self-check for drift) and the dispatcher repeats a one-line reminder every turn. The rules live once in the skill rather than in every persona. Marcus Chen, Grace, Priya, Zara and Felix now state what is at stake for them, how they judge, what they distrust, what would change their mind, their blind spot and their evidence standard, in place of age, family and hobby detail. **Already-installed copies are not touched** — `roomyx personas` never overwrites a file, so delete a persona file to receive the new one. The other 80 personas keep the old shape for now.
+
 ## [0.12.3] — 2026-11-30
 
 ### Security
