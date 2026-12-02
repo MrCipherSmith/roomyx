@@ -3,7 +3,7 @@ import { serve } from "../server/serve";
 import { registerRoom, deregisterRoom } from "../installer/registry";
 import { archiveRoom, defaultHistoryPath } from "../installer/history";
 import { ArgError } from "./args";
-import { REGISTRY_FLAG, defaultRegistryPath, runUntilSignal } from "./shared";
+import { REGISTRY_FLAG, registryPathForLog, runUntilSignal } from "./shared";
 import type { Command } from "./shared";
 
 export const serveCommand: Command = {
@@ -26,7 +26,7 @@ export const serveCommand: Command = {
     // Resolved before binding: the writer lease lives beside the registry, and
     // a server that acquires one after it starts answering would leave a
     // window where a live dispatcher looks like no writer at all.
-    const registryPath = typeof flags.registry === "string" ? flags.registry : defaultRegistryPath();
+    const registryPath = typeof flags.registry === "string" ? flags.registry : registryPathForLog(absoluteLogPath);
     const handle = await serve(absoluteLogPath, {
       port: typeof flags.port === "number" ? flags.port : undefined,
       host: typeof flags.host === "string" ? flags.host : undefined,

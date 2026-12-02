@@ -15,6 +15,23 @@ releases that followed it are in
 
 ## [Unreleased]
 
+## [0.13.0] — 2026-12-03
+
+### Added
+
+- **roomyx is a Claude Code plugin.** `plugin/` carries the `startup-room` skill, the 85-card persona library and three commands (`/roomyx:room`, `/roomyx:report`, `/roomyx:stats`); the repository is its marketplace (`/plugin marketplace add MrCipherSmith/roomyx`, then `/plugin install roomyx@roomyx`). The skill and personas are generated into `plugin/` from `src/bundled-*` by `bun scripts/build-plugin.ts`, and `bun run check` fails if the copy drifts. The plugin does not install the CLI; the skill falls back to `npx -y @mrciphersmith/roomyx`. Privacy and terms pages are in `docs/`.
+- **`roomyx room new --threshold <pass>[/<fail>]`.** The goal's score threshold, stated when you want one.
+- **The `startup-room` skill** now finds the persona library inside the plugin when neither `.roomyx/personas/` nor `~/.roomyx/personas/` has it, adds a "pass" reminder after a round in which nobody passed, and checks the small-model part of the closing report against the log before assembling it — in the first two rooms run this way each such report had about ten errors.
+
+### Changed
+
+- **Commands given a log find the registry from the log, not from the working directory.** `room delta`, `room commands`, `room ack`, `room append` and `serve` use the nearest `.roomyx/` at or above the log's directory, and fall back to the working directory only when there is none. Before, a participant subagent running `room delta` from its own shell read a different, empty registry and was told the live room was not running — which looked exactly like the server having died. **If you relied on the old behaviour** (serving a log that sits under one project's `.roomyx/` while registering it in another directory's registry), pass `--registry` explicitly.
+- **`roomyx room new` no longer writes a 60/80 threshold nobody set.** Without `--threshold` the header carries zeros, which the client already shows as "no threshold". A report writer in a real room had quoted the silent default as the room's bar. **If you relied on it**, pass `--threshold 80/60`.
+
+### Fixed
+
+- **`roomyx room stats` counts votes written in markdown.** `**Vote:** back`, `*Vote:* reserve` and `*Vote.* Back` were all counted as "other"; a bare "vote." in prose still is not a vote.
+
 ## [0.12.5] — 2026-12-02
 
 ### Added

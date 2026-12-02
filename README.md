@@ -67,6 +67,17 @@ npm install -g @mrciphersmith/roomyx
 bun install -g @mrciphersmith/roomyx
 ```
 
+### As a Claude Code plugin
+
+The plugin ships the `startup-room` skill, the persona library and three commands: `/roomyx:room <goal>`, `/roomyx:report <log>` and `/roomyx:stats <log>`.
+
+```text
+/plugin marketplace add MrCipherSmith/roomyx
+/plugin install roomyx@roomyx
+```
+
+The plugin does not install the CLI. Install it as above, or let the skill run it through `npx -y @mrciphersmith/roomyx`; either way roomyx needs Bun 1.2.15+. The plugin targets Claude Code (and the desktop app): a room's server is a local process, which claude.ai cannot reach. Privacy: [docs/PRIVACY.md](docs/PRIVACY.md); terms: [docs/TERMS.md](docs/TERMS.md).
+
 ## Quick start
 
 ```bash
@@ -192,6 +203,7 @@ Creates a room log, and appends messages to one.
 | --- | --- |
 | `--goal <s>` | Required by `new`. A room without a stated goal has nothing to converge on. |
 | `--criteria <s>` | The success criteria, stored in the goal contract. |
+| `--threshold <pass>[/<fail>]` | A score threshold for the goal, such as `80` or `80/60`. Without it the log states none. |
 | `--roster id:Name,...` | Participants. `id` is what `room.get_agent_detail` takes. |
 | `--from <id>` / `--body <s>` | Required by `append`. |
 | `--kind <k>` / `--in-reply-to <n>` | Optional message structure. |
@@ -239,7 +251,10 @@ YAML needs Bun 1.2.21 or newer; a `.json` manifest works everywhere.
 
 What a dispatcher needs from a room that is already running. All three read the
 room's **own** MCP server, so the room has to be live — they resolve its port
-through the registry, the same way `append` finds a live room.
+through the registry, the same way `append` finds a live room. The registry is the one in the nearest
+`.roomyx/` above the log (else the working directory's), so these commands work
+from any directory — a participant subagent's shell rarely starts where the
+dispatcher served the room.
 
 | | |
 | --- | --- |

@@ -34,7 +34,9 @@ const PASS = /^\s*pass\s*(\([^)]*\))?\s*[.!]?\s*$/i;
 const CHANGED_BECAUSE = /changed because[^\n]*/gi;
 const LABEL = /\[([a-z][a-z ]{0,30}?)(?::[^\]]*)?\](?!\()/gi;
 const UNKNOWN_NEEDS = /\[unknown:\s*needs\s+([^\]]+)\]/gi;
-const VOTE = /\bVote:\s*([^\n]*)/gi;
+// `Vote: back`, plus the markdown forms participants write: `**Vote:** back`,
+// `*Vote:* back`, `*Vote.* Back`. A bare "vote." in prose is not a vote line.
+const VOTE = /(?:\bVote[*_]*\s*:|[*_]{1,2}Vote\.[*_]{1,2})\s*([^\n]*)/gi;
 const MENTION = /@\p{L}[\p{L}\p{N}_-]*/gu;
 const SENTENCE_CAP = 300;
 
@@ -43,7 +45,7 @@ function countWords(body: string): number {
 }
 
 function voteValue(rest: string): keyof ParticipantStats["votes"] {
-  const word = rest.trim().toLowerCase().match(/^[a-z]+/)?.[0];
+  const word = rest.replace(/^[\s*_]+/, "").toLowerCase().match(/^[a-z]+/)?.[0];
   return word === "back" || word === "against" || word === "reserve" ? word : "other";
 }
 
