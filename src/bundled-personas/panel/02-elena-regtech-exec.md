@@ -1,5 +1,6 @@
 # Elena Petrova (Елена Петрова)
 
+**Recommended tier:** top
 **Age/gender:** 44, female
 **Location:** Amsterdam, Netherlands
 **Type:** executive — former CEO of a European regtech company, specialising in compliance for manufacturing and financial supply chains in the EU.

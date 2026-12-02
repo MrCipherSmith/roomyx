@@ -1,5 +1,6 @@
 # Ngozi Adeagbo (Нгози Адеагбо)
 
+**Recommended tier:** mid
 **Age/gender:** 34, woman
 **Location:** Lagos, Nigeria
 **Profession/situation:** Owner of a small tailoring/fashion business — makes custom outfits (Ankara/Aso-ebi) for weddings and events, sells through Instagram and WhatsApp Business, employs two seamstresses.

@@ -1,5 +1,6 @@
 # Willem (Виллем)
 
+**Recommended tier:** light
 **Age/gender:** 57, male
 **Location:** near Utrecht, Netherlands
 **Occupation/situation:** former IT engineer, switched 5 years ago to small-scale beekeeping and growing microgreens/herbs for local restaurants as a second career.

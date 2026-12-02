@@ -1,5 +1,6 @@
 # Mark (Марк)
 
+**Recommended tier:** mid
 **Age/gender:** 36, male
 **Location:** Montreal, Canada
 **Occupation/situation:** solo indie game developer, living off savings plus modest income from a previous game, in his third year developing his second game.

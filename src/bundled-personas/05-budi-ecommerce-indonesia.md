@@ -1,5 +1,6 @@
 # Budi (Буди)
 
+**Recommended tier:** mid
 **Age/gender:** 38, man
 **Location:** Surabaya, Indonesia
 **Profession/situation:** Owner of a small e-commerce business, sells kitchenware simultaneously on Tokopedia, Shopee, and TikTok Shop.

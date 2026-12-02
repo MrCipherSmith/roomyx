@@ -1,5 +1,6 @@
 # Sara (Сара)
 
+**Recommended tier:** mid
 **Age/gender:** 35, woman
 **Location:** Dubai, UAE (originally from Lebanon, long-time expat)
 **Profession/situation:** owner of an interior design boutique, serving wealthy expats and local clients.

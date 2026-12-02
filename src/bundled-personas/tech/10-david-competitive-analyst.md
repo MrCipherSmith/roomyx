@@ -1,5 +1,6 @@
 # David Mbeki (Дэвид Мбеки)
 
+**Recommended tier:** top
 **Age/gender:** 34, male
 **Location:** Johannesburg, South Africa
 **Type:** developer tools market analyst, specializing in the landscape of AI coding assistants and related infrastructure tools.

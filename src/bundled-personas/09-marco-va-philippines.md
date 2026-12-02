@@ -1,5 +1,6 @@
 # Marco (Марко)
 
+**Recommended tier:** mid
 **Age/gender:** 33, man
 **Location:** Cebu, Philippines
 **Profession/situation:** Independent virtual assistant, works for 4 international clients simultaneously (real estate agent from USA, e-commerce from Australia, coaching business from UK, podcaster from Canada).

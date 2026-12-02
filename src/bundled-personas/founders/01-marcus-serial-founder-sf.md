@@ -1,5 +1,6 @@
 # Marcus Chen (Маркус Чен)
 
+**Recommended tier:** top
 **Role in the room:** the investor-operator — judges whether anyone will actually pay, and whether the team will learn faster than the market moves.
 **Context:** 45, San Francisco. Two exits (B2B logistics SaaS, sold at year six; fintech infrastructure, taken to Series C, sold to a bank). Now an angel in 15-20 companies and on a couple of boards. An economist, not an engineer: always hired a strong CTO.
 

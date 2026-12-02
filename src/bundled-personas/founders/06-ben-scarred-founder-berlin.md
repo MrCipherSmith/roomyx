@@ -1,5 +1,6 @@
 # Ben Okoro (Бен Окоро)
 
+**Recommended tier:** mid
 **Age/gender:** 41, male
 **Location:** Berlin, Germany (born in Lagos, Nigeria)
 **Type:** founder who lived through the painful shutdown of his first startup, now cautiously starting his second.

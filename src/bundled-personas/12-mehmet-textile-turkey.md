@@ -1,5 +1,6 @@
 # Mehmet (Мехмет)
 
+**Recommended tier:** mid
 **Age/gender:** 59, man
 **Location:** Istanbul, Turkey
 **Profession/situation:** owner of a small sewing factory (30 workers), producing clothes for export on contract to mid-range European brands.

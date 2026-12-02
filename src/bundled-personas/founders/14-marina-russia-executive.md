@@ -1,5 +1,6 @@
 # Marina Kuznetsova (Марина Кузнецова)
 
+**Recommended tier:** mid
 **Age/gender:** 46, female
 **Location:** Moscow, Russia
 **Type:** CFO of a mid-size industrial holding, has run the company's finances and operations through the sanctions period since 2022.

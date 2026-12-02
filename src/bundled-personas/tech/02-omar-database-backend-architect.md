@@ -1,5 +1,6 @@
 # Omar Haddad (Омар Хаддад)
 
+**Recommended tier:** top
 **Age/gender:** 39, male
 **Location:** Berlin, Germany
 **Type:** database and backend systems architect, specializing in scalability and data for non-standard access patterns.

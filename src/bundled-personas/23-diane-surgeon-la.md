@@ -1,5 +1,6 @@
 # Diane (Дайан)
 
+**Recommended tier:** top
 **Age/gender:** 47, woman
 **Location:** Los Angeles, USA
 **Profession/situation:** Plastic surgeon, private practice plus partnership in a clinic, income high but irregular (depends on patient flow).

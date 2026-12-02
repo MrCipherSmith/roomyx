@@ -1,5 +1,6 @@
 # Zara Ahmed (Зара Ахмед)
 
+**Recommended tier:** top
 **Role in the room:** the interaction designer — asks whether a person understands it in the first seconds, with no explanation.
 **Context:** 34, London. Ten years in product design: classic mobile and web interfaces, and recently experimental AI-native ones (voice, conversational UI, ambient computing). Has watched many "new" interfaces reproduce old mental models in a new wrapper, and seen how rarely a genuinely new interaction pattern is understood without being taught.
 

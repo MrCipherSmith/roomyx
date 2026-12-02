@@ -1,5 +1,6 @@
 # Marcus (Маркус)
 
+**Recommended tier:** light
 **Age/gender:** 56, man
 **Location:** rural Alabama, USA
 **Profession/situation:** pastor of a small Baptist church (congregation about 150 people), also works part-time as a school counselor.

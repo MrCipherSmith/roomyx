@@ -1,5 +1,6 @@
 # Aisha Rahman (Аиша Рахман)
 
+**Recommended tier:** mid
 **Age/gender:** 34, female
 **Location:** London, UK
 **Type:** first-time founder, technical background, left a big tech company six months ago for her first startup.

@@ -1,5 +1,6 @@
 # Dave (Дэйв)
 
+**Recommended tier:** mid
 **Age/gender:** 61, man
 **Location:** Suburb of Ohio, USA
 **Profession/situation:** Recently partially retired from corporate work, independently manages 4 rental homes (without a management company to avoid paying ~10% commission).

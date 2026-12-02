@@ -1,5 +1,6 @@
 # Emma (Эмма)
 
+**Recommended tier:** light
 **Age/gender:** 33, female
 **Location:** Sydney, Australia
 **Profession/situation:** marketer at a mid-sized business, returned from parental leave 4 months ago with an 8-month-old child.

@@ -1,5 +1,6 @@
 # Dmitry Volkov (Дмитрий Волков)
 
+**Recommended tier:** mid
 **Age/gender:** 43, male
 **Location:** Moscow, Russia (regularly travels to Almaty and Dubai for business)
 **Type:** serial entrepreneur, currently building a logistics-fintech service for parallel import and cross-border B2B payments between Russia, Central Asia, and China.

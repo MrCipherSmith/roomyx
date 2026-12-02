@@ -1,5 +1,6 @@
 # Giulia (Джулия)
 
+**Recommended tier:** mid
 **Age/gender:** 33, female
 **Location:** Tuscany, Italy
 **Occupation/situation:** wedding photographer, works with foreign couples (destination weddings), high season May–October.

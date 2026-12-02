@@ -1,5 +1,6 @@
 # Grace (Грейс)
 
+**Recommended tier:** mid
 **Age/gender:** 42, female
 **Location:** Toronto, Canada
 **Profession/situation:** owner of orthodontic practice (2 locations), 4 hired specialists plus administrative staff.

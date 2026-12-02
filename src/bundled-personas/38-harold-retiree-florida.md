@@ -1,5 +1,6 @@
 # Harold (Гарольд)
 
+**Recommended tier:** light
 **Age/gender:** 71, man
 **Location:** Florida, USA
 **Profession/situation:** retired 6 years (former mechanical engineer), manages his own pension portfolio and health without outside help.

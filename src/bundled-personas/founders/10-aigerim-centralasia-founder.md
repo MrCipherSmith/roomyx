@@ -1,5 +1,6 @@
 # Aigerim Satpayeva (Айгерим Сатпаева)
 
+**Recommended tier:** mid
 **Age/gender:** 34, female
 **Location:** Almaty, Kazakhstan
 **Type:** founder of a fintech startup for cross-border payments and accounting for small businesses in Central Asia, a beneficiary of the wave of business relocation to the region after 2022.

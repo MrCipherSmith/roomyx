@@ -1,5 +1,6 @@
 # Jonas Berg (Йонас Берг)
 
+**Recommended tier:** mid
 **Age/gender:** 29, male
 **Location:** Stockholm, Sweden
 **Type:** solo indie hacker, bootstrapped on principle, no outside investment, lives off revenue from his micro-products.

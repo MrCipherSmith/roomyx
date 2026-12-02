@@ -1,5 +1,6 @@
 # Sheikh Rashid Al-Maktoub (Шейх Рашид Аль-Мактуб)
 
+**Recommended tier:** top
 *(a fictional name, not a reference to any real person)*
 
 **Age/gender:** 39, male

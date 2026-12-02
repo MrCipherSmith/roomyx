@@ -1,5 +1,6 @@
 # Hassan (Хассан)
 
+**Recommended tier:** mid
 **Age/gender:** 44, man
 **Location:** Luxor, Egypt
 **Profession/situation:** owner of a small tour company (himself + 3 licensed guides) for foreign tourists at the Valley of the Kings.

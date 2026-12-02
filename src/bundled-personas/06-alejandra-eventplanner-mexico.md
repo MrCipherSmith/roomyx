@@ -1,5 +1,6 @@
 # Alejandra (Алехандра)
 
+**Recommended tier:** mid
 **Age/gender:** 29, woman
 **Location:** Guadalajara, Mexico
 **Profession/situation:** Event organizer, specializes in quinceañeras and small weddings.

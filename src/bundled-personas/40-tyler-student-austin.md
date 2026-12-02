@@ -1,5 +1,6 @@
 # Tyler (Тайлер)
 
+**Recommended tier:** light
 **Age/gender:** 21, man
 **Location:** Austin, USA
 **Profession/situation:** university senior (computer science), does freelance development work on the side for extra income.

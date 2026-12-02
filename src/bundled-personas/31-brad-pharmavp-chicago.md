@@ -1,5 +1,6 @@
 # Brad (Брэд)
 
+**Recommended tier:** mid
 **Age/gender:** 49, male
 **Location:** Chicago, USA
 **Profession/situation:** Vice President of Sales at pharmaceutical company, oversees regional representatives across the Midwest.

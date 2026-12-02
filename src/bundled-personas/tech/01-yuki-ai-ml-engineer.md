@@ -1,5 +1,6 @@
 # Yuki Tanaka (Юки Танака)
 
+**Recommended tier:** top
 **Age/gender:** 31, female
 **Location:** Tokyo, Japan
 **Type:** AI/ML engineer, specializing in agentic systems and human interaction with language models (not the models themselves).

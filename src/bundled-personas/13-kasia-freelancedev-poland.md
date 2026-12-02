@@ -1,5 +1,6 @@
 # Kasia (Кася)
 
+**Recommended tier:** mid
 **Age/gender:** 31, woman
 **Location:** Wrocław, Poland
 **Profession/situation:** freelance backend developer, working for 2-3 clients across EU/US simultaneously, registered as jednoosobowa działalność with ryczałt (flat tax).

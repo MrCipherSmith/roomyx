@@ -1,5 +1,6 @@
 # Kevin (Кевин)
 
+**Recommended tier:** top
 **Age/gender:** 30, male
 **Location:** Hong Kong
 **Profession/situation:** analyst at hedge fund (long/short equity, Asian markets), performance pressure is extremely high.

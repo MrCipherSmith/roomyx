@@ -1,5 +1,6 @@
 # Otieno (Отиено)
 
+**Recommended tier:** mid
 **Age/gender:** 26, man
 **Location:** Nairobi, Kenya
 **Profession/situation:** owner of a fleet of 6 motorcycles (boda-boda), renting them to drivers daily or with a cut of takings; no longer drives himself.

@@ -1,5 +1,6 @@
 # Sophie Lang (Софи Ланг)
 
+**Recommended tier:** mid
 **Age/gender:** 29, female
 **Location:** Los Angeles, USA
 **Type:** founder of a consumer AI product (a personal AI companion/creative tool for the mass market), came from the mobile consumer app industry.

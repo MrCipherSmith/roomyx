@@ -1,5 +1,6 @@
 # Marcus Weber (Маркус Вебер)
 
+**Recommended tier:** top
 **Age/gender:** 38, male
 **Location:** Berlin, Germany
 **Type:** founder of an AI infrastructure startup (LLMOps/agent orchestration), lives inside the tooling stack for production AI systems every day.

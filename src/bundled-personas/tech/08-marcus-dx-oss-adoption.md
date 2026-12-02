@@ -1,5 +1,6 @@
 # Marcus Kim (Маркус Ким)
 
+**Recommended tier:** top
 **Age/gender:** 35, male
 **Location:** Seoul, South Korea (works remotely for an international audience)
 **Type:** developer experience and open-source dev tools growth specialist.

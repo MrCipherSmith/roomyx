@@ -1,5 +1,6 @@
 # Amelie (Амели)
 
+**Recommended tier:** mid
 **Age/gender:** 48, woman
 **Location:** small town in Provence, France
 **Profession/situation:** owner of an independent bookstore, competing with Amazon and FNAC.

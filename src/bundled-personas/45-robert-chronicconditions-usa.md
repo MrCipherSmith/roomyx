@@ -1,5 +1,6 @@
 # Robert (Роберт)
 
+**Recommended tier:** light
 **Age/gender:** 64, man
 **Location:** rural Ohio, USA
 **Profession/situation:** on early disability retirement, lives with type 2 diabetes, chronic kidney disease, and heart failure simultaneously.

@@ -1,5 +1,6 @@
 # Lena (Лена)
 
+**Recommended tier:** mid
 **Age/gender:** 41, woman
 **Location:** Boston, USA
 **Profession/situation:** Co-founder and CEO of a biotech startup (preclinical stage), post-Series A, 22-person team.

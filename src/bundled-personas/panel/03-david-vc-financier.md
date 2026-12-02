@@ -1,5 +1,6 @@
 # David Kim (Дэвид Ким)
 
+**Recommended tier:** top
 **Age/gender:** 41, male
 **Location:** New York, USA
 **Type:** financier — partner at a Series A/B venture fund, institutional investor.

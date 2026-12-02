@@ -1,5 +1,6 @@
 # Minji (Минджи)
 
+**Recommended tier:** light
 **Age/gender:** 52, female
 **Location:** Seoul, South Korea
 **Profession/situation:** works part-time as an accountant, spends most of her time caring for her mother with dementia (age 78), who lives separately.

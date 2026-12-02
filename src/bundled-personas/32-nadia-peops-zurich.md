@@ -1,5 +1,6 @@
 # Nadia (Надя)
 
+**Recommended tier:** mid
 **Age/gender:** 36, female
 **Location:** Zurich, Switzerland
 **Profession/situation:** operating partner at private equity firm, oversees operational improvements across 5 portfolio companies simultaneously.

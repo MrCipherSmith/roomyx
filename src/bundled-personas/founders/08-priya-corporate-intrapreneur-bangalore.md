@@ -1,5 +1,6 @@
 # Priya Nair (Прия Наир)
 
+**Recommended tier:** mid
 **Age/gender:** 47, female
 **Location:** Bangalore, India
 **Type:** former corporate intrapreneur (ran an innovation unit at a large company), left a year ago to build her own startup.

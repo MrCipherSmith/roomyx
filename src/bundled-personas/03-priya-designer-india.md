@@ -1,5 +1,6 @@
 # Priya Sharma (Прия Шарма)
 
+**Recommended tier:** mid
 **Age/gender:** 27, woman
 **Location:** Pune, India
 **Profession/situation:** Freelance brand identity designer, works almost exclusively with international clients (USA/UK/Australia) via Upwork and referrals.

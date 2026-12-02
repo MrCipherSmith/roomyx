@@ -1,5 +1,6 @@
 # Thandiwe (Тандиве)
 
+**Recommended tier:** mid
 **Age/gender:** 41, woman
 **Location:** Johannesburg, South Africa
 **Profession/situation:** Runs operations at a small community NGO (after-school tutoring + meals in the township), 6 employees/volunteers.

@@ -1,5 +1,6 @@
 # Chloe (Хлоя)
 
+**Recommended tier:** mid
 **Age/gender:** 24, woman
 **Location:** Manchester, UK
 **Profession/situation:** content creator in beauty/lifestyle niche (around 150K followers), monetized through brand deals, affiliate links, UGC.

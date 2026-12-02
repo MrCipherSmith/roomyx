@@ -1,5 +1,6 @@
 # Viktor Sokolov (Виктор Соколов)
 
+**Recommended tier:** top
 **Age/gender:** 51, male
 **Location:** Moscow, Russia
 **Type:** independent consultant on strategy and regulatory affairs for business in Russia — formerly worked in a relevant department of economic development, later a partner in consulting; specializes in import substitution, localization, and adapting business models to a shifting regulatory environment.
