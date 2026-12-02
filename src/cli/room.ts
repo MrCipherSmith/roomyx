@@ -1,5 +1,8 @@
 import { resolve } from "node:path";
 import { callRoomTool } from "../installer/room-tool";
+import { computeRoomStats, renderRoomStats } from "../log/stats";
+import { loadRoomLog } from "../log/store";
+import { renderTranscript } from "../log/transcript";
 import { createRoomLog, parseRoster } from "../log/write";
 import { ArgError } from "./args";
 import { REGISTRY_FLAG, defaultRegistryPath, servingRoomFor } from "./shared";
@@ -53,6 +56,35 @@ export const roomDelta: Command = {
     const args: Record<string, unknown> = { agent_id: agentId };
     if (typeof flags.since === "number") args.since_seq = flags.since;
     console.log(JSON.stringify(await callRoomTool(room, "room.get_delta_for", args), null, 2));
+  },
+};
+
+export const roomStats: Command = {
+  usage: "roomyx room stats <logPath> [flags]",
+  summary: "statistics for a room log",
+  notes:
+    "Counts only, read straight from the log, so the room need not be running.\n  The log has no timestamps or rounds, so there is no span or per-round view.",
+  flags: { json: { type: "boolean", describe: "Print JSON instead of text" } },
+  run: async ({ positionals, flags }) => {
+    const path = positionals[0];
+    if (!path) throw new ArgError("Missing <logPath>.");
+    const { state, messages } = loadRoomLog(resolve(path));
+    const stats = computeRoomStats(messages, state.roster);
+    console.log(flags.json === true ? JSON.stringify(stats, null, 2) : renderRoomStats(stats));
+  },
+};
+
+export const roomTranscript: Command = {
+  usage: "roomyx room transcript <logPath>",
+  summary: "the whole dialogue of a room log, as markdown",
+  notes:
+    "Bodies are verbatim, so a report can embed the transcript instead of having a\n  model retype it. Headings carry the name and seq; messages have no timestamp.",
+  flags: {},
+  run: async ({ positionals }) => {
+    const path = positionals[0];
+    if (!path) throw new ArgError("Missing <logPath>.");
+    const { state, messages } = loadRoomLog(resolve(path));
+    console.log(renderTranscript(state, messages));
   },
 };
 
