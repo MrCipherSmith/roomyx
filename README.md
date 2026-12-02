@@ -254,6 +254,20 @@ ephemeral port recorded only in the registry. Measured at ~220 ms per call,
 against ~225 ms for the runtime to start at all — so calling one every turn
 costs a dispatcher nothing.
 
+### `roomyx room stats <log> [--json]` / `roomyx room transcript <log>`
+
+What a closing report is made from. Both read the log file directly, so the room
+need not be running, and both are deterministic: nothing is estimated and no model
+is involved.
+
+| | |
+| --- | --- |
+| `room stats <log>` | Per participant: messages, `pass` count, words (total and mean), `changed because` count, each bracket label (`[sourced…]`, `[checked…]`, `[unknown…]`, …), `Vote:` lines by value, and `@Name` mentions. Room-wide: the longest and shortest message, every `[unknown: needs …]` item (the operator's to-do list) and every `changed because` sentence with its author and seq. `--json` prints the same as JSON. |
+| `room transcript <log>` | The whole dialogue as markdown, bodies verbatim: a `# Room: <goal first line>` heading, the roster, then `### <name> · #<seq>` per message. |
+
+The log records no timestamps and has no notion of a round, so neither command
+reports a time span or a per-round breakdown.
+
 ### `roomyx serve <logPath> [flags]`
 
 Serves one room log as an MCP server over StreamableHTTP, and registers the room

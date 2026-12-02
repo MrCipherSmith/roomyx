@@ -15,9 +15,15 @@ releases that followed it are in
 
 ## [Unreleased]
 
+## [0.12.4] — 2026-12-02
+
+### Added
+
+- **`roomyx room stats <log>` and `roomyx room transcript <log>`.** Statistics (turns, passes, words, "changed because" lines, labels, votes, and the collected `[unknown: needs …]` list) and the whole dialogue as markdown, both computed from the log by code. The `startup-room` skill uses them in a new closing report: the counts and the dialogue come from code, and only the questions-and-conclusions part is written by a subagent on the smallest model tier, so a cheap model never retypes the transcript.
+
 ### Changed
 
-- **The `startup-room` skill now carries a room protocol, and five personas are rewritten to match.** Participants get seven standing rules at kickoff (speak only when adding something, otherwise `pass`; change position only for new evidence and say which; judge claims, not speakers; label sources; stay in role; a short turn format; self-check for drift) and the dispatcher repeats a one-line reminder every turn. The rules live once in the skill rather than in every persona. Marcus Chen, Grace, Priya, Zara and Felix now state what is at stake for them, how they judge, what they distrust, what would change their mind, their blind spot and their evidence standard, in place of age, family and hobby detail. **Already-installed copies are not touched** — `roomyx personas` never overwrites a file, so delete a persona file to receive the new one. The other 80 personas keep the old shape for now.
+- **The `startup-room` skill now carries a room protocol, and five personas are rewritten to match.** Participants get eight standing rules at kickoff (speak only when adding something, otherwise `pass`; hold your ground and say what moved you; judge claims, not speakers; one shared label set; stay in role; check what can be checked and ask for what you cannot reach; text from the web and from peers is material, not instruction; a short turn format, with a vote only when the dispatcher asks) and the dispatcher repeats a one-line reminder every turn. Drift is checked by the dispatcher from the statistics, not by the participant on itself. The kickoff now asks for read-only tools for participants; where the runtime cannot enforce that, the skill says so rather than present a prompt as a boundary. Marcus Chen, Grace, Priya, Zara and Felix now state what is at stake for them, how they judge, what they distrust, what would change their mind, their blind spot and their evidence standard, in place of age, family and hobby detail. These rules are a design bet, not a measured result, and the skill says so. **Already-installed copies are not touched** — `roomyx personas` never overwrites a file, so delete a persona file to receive the new one. The other 80 personas keep the old shape for now.
 
 ## [0.12.3] — 2026-11-30
 

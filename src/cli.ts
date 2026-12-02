@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ArgError, parseArgs, renderFlags } from "./cli/args";
 import { initCommand, setupCommand } from "./cli/init";
-import { roomNew, roomDelta, roomCommands, roomAck } from "./cli/room";
+import { roomNew, roomDelta, roomCommands, roomAck, roomStats, roomTranscript } from "./cli/room";
 import { roomAppend } from "./cli/room-append";
 import { serveCommand } from "./cli/serve";
 import { roomsList, roomsHistory } from "./cli/rooms";
@@ -32,6 +32,8 @@ const COMMANDS: Record<string, Command> = {
   "room delta": roomDelta,
   "room commands": roomCommands,
   "room ack": roomAck,
+  "room stats": roomStats,
+  "room transcript": roomTranscript,
   serve: serveCommand,
   "rooms list": roomsList,
   setup: setupCommand,
