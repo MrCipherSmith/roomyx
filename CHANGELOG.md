@@ -17,6 +17,10 @@ releases that followed it are in
 
 ## [0.12.4] — 2026-12-02
 
+### Security
+
+- **The lockfile now resolves `cross-spawn` 7.1.2.** `bun audit` flagged 7.0.6 (command injection on Windows when spawning batch files), which `@modelcontextprotocol/sdk` and `eslint` pull in. Both accept the new version, so only `bun.lock` changed; roomyx's own code does not spawn batch files.
+
 ### Added
 
 - **`roomyx room stats <log>` and `roomyx room transcript <log>`.** Statistics (turns, passes, words, "changed because" lines, labels, votes, and the collected `[unknown: needs …]` list) and the whole dialogue as markdown, both computed from the log by code. The `startup-room` skill uses them in a new closing report: the counts and the dialogue come from code, and only the questions-and-conclusions part is written by a subagent on the smallest model tier, so a cheap model never retypes the transcript.
