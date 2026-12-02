@@ -1,5 +1,6 @@
 # Naledi Dlamini (Наледи Дламини)
 
+**Recommended tier:** top
 **Age/gender:** 30, female
 **Location:** Cape Town, South Africa
 **Type:** mobile engineer, specializing in native interaction patterns (iOS/Android) and mobile-specific constraints.

@@ -1,5 +1,6 @@
 # Finn O'Connell (Финн О'Коннелл)
 
+**Recommended tier:** top
 **Age/gender:** 36, male
 **Location:** Dublin, Ireland
 **Type:** web platform engineer, specializing in browser internals and web standards.

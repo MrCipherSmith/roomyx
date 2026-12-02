@@ -1,5 +1,6 @@
 # Michelle (Мишель)
 
+**Recommended tier:** top
 **Age/gender:** 44, woman
 **Location:** Singapore
 **Profession/situation:** Partner at an international law firm, M&A practice, clients throughout Southeast Asia.

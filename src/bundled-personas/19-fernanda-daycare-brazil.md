@@ -1,5 +1,6 @@
 # Fernanda (Фернанда)
 
+**Recommended tier:** mid
 **Age/gender:** 45, woman
 **Location:** Suburb of São Paulo, Brazil
 **Profession/situation:** Owner of a small private daycare (berçário) in a converted house.

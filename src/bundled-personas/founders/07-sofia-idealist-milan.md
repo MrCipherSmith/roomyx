@@ -1,5 +1,6 @@
 # Sofia Moretti (София Моретти)
 
+**Recommended tier:** mid
 **Age/gender:** 24, female
 **Location:** Milan, Italy
 **Type:** first venture, recent university graduate, idealistic, driven by mission rather than profit alone.

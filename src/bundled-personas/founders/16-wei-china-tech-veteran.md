@@ -1,5 +1,6 @@
 # Wei Zhang (Вэй Чжан)
 
+**Recommended tier:** top
 **Age/gender:** 44, male
 **Location:** Shenzhen, China
 **Type:** veteran of the Chinese tech industry, worked at a major Chinese tech platform (Alibaba/Tencent-scale), now an independent consultant and small-scale investor for companies expanding from China into Southeast Asian markets.

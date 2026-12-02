@@ -1,5 +1,6 @@
 # James (Джеймс)
 
+**Recommended tier:** top
 **Age/gender:** 34, man
 **Location:** London, UK
 **Profession/situation:** Senior manager at a consulting firm (MBB-level), 3-4 projects a year with different clients, constant travel.

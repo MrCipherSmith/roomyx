@@ -1,5 +1,6 @@
 # Ryan (Райан)
 
+**Recommended tier:** mid
 **Age/gender:** 37, man
 **Location:** Seattle, USA
 **Profession/situation:** Senior engineering manager at a large tech company (FAANG-level), leading a team of 12 engineers, income including RSU around $380K/year.

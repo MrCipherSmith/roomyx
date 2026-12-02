@@ -1,5 +1,6 @@
 # Fiona (Фиона)
 
+**Recommended tier:** mid
 **Age/gender:** 47, female
 **Location:** small town, Wales, UK
 **Occupation/situation:** owner of an independent community pharmacy, competing with chain pharmacies (Boots) in the same town.

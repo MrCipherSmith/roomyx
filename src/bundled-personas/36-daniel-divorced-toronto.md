@@ -1,5 +1,6 @@
 # Daniel (Дэниел)
 
+**Recommended tier:** light
 **Age/gender:** 46, male
 **Location:** Toronto, Canada
 **Profession/situation:** middle manager at a logistics company, divorced 8 months ago, shares custody of two children (ages 10 and 13).

@@ -15,6 +15,12 @@ releases that followed it are in
 
 ## [Unreleased]
 
+## [0.12.5] — 2026-12-02
+
+### Added
+
+- **Every persona card has a `Recommended tier` line (`top`, `mid` or `light`), and the `startup-room` skill has a "Choosing models" step.** Before kickoff the dispatcher forms groups of three (same tier together), and where a poll tool exists asks the owner once, one question per group, offering the models the `Agent` call really accepts with the recommended one marked; "same as the session" and no answer both mean the session's model. A card without the line counts as `mid`. The 85 cards are rated: 28 `top` (experts whose value is judgment), 43 `mid`, 14 `light` (plain first-reaction voices). Files name tiers, never model ids. Already-installed copies are not overwritten; delete a persona file to receive the new one.
+
 ## [0.12.4] — 2026-12-02
 
 ### Security

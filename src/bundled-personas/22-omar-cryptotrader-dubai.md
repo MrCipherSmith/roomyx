@@ -1,5 +1,6 @@
 # Omar (Омар)
 
+**Recommended tier:** mid
 **Age/gender:** 32, man
 **Location:** Dubai, UAE (moved from Egypt for the tax regime)
 **Profession/situation:** Independent crypto trader and small-scale DeFi investor, portfolio spread across several exchanges and wallets.

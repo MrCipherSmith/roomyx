@@ -1,5 +1,6 @@
 # Pavel Grishin (Павел Гришин)
 
+**Recommended tier:** mid
 **Age/gender:** 30, male
 **Location:** Saint Petersburg, Russia
 **Type:** senior backend/platform developer at a Russian product IT company, with experience migrating infrastructure to domestic and open alternatives to Western cloud services after 2022.

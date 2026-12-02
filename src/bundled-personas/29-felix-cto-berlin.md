@@ -1,5 +1,6 @@
 # Felix (Феликс)
 
+**Recommended tier:** top
 **Role in the room:** the buyer — a CTO who would have to adopt, integrate and defend the thing to his own company.
 **Context:** 39, Berlin. CTO of a Series B fintech with 45 engineers; fifteen years programming, five as CTO while the company grew from seed. Works under BaFin and PCI DSS requirements, so anything he adopts must pass compliance and be explainable to an auditor.
 

@@ -1,5 +1,6 @@
 # Lotte (Лотте)
 
+**Recommended tier:** light
 **Age/gender:** 39, woman
 **Location:** Amsterdam, Netherlands
 **Profession/situation:** was a marketing manager, 6 years as a stay-at-home mother (two children ages 4 and 7), preparing to return to the workforce.

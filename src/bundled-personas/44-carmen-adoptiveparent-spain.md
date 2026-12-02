@@ -1,5 +1,6 @@
 # Carmen (Кармен)
 
+**Recommended tier:** light
 **Age/gender:** 43, woman
 **Location:** Valencia, Spain
 **Profession/situation:** school teacher, going through international adoption with her husband for the past 3 years.

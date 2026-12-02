@@ -1,5 +1,6 @@
 # Lena Kim (Лена Ким)
 
+**Recommended tier:** mid
 **Age/gender:** 33, female
 **Location:** San Francisco, USA (born in Seoul)
 **Type:** founder of a vertical AI SaaS for one specific industry (legal services for small and medium businesses), an advocate of the thesis "vertical AI eating horizontal SaaS."

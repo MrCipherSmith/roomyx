@@ -1,5 +1,6 @@
 # Elena Kovaleva (Елена Ковалёва)
 
+**Recommended tier:** top
 **Age/gender:** 40, female
 **Location:** Warsaw, Poland
 **Type:** engineering manager at a mid-size product company (120 engineers), a genuine potential buyer of devtools for the team.

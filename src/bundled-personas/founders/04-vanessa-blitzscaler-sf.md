@@ -1,5 +1,6 @@
 # Vanessa Cruz (Ванесса Крус)
 
+**Recommended tier:** mid
 **Age/gender:** 38, female
 **Location:** San Francisco, USA
 **Type:** venture-backed founder of her second startup, aggressive-growth philosophy ("blitzscaling"), aiming for a big round and fast market capture.

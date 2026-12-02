@@ -1,5 +1,6 @@
 # Jessica (Джессика)
 
+**Recommended tier:** light
 **Age/gender:** 30, woman
 **Location:** San Diego, USA
 **Profession/situation:** spouse of a US Navy servicemember (husband on 6-month deployment), part-time remote accountant, raising two children alone during this period.

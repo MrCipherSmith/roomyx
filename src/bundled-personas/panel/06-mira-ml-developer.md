@@ -1,5 +1,6 @@
 # Mira Kovač (Мира Ковач)
 
+**Recommended tier:** top
 **Age/gender:** 27, female
 **Location:** Zagreb, Croatia (works remotely for international companies)
 **Type:** developer — ML/NLP engineer specialising in extracting structured information from legal and commercial documents.

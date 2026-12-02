@@ -1,5 +1,6 @@
 # Rohan Malhotra (Рохан Малхотра)
 
+**Recommended tier:** mid
 **Age/gender:** 36, male
 **Location:** Bangalore, India
 **Type:** serial founder of B2B SaaS companies selling from India into global markets (US/Europe), leans on India's technical talent pool as a structural competitive advantage.

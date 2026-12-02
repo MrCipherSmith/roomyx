@@ -1,5 +1,6 @@
 # Rick Alvarez (Рик Альварес)
 
+**Recommended tier:** top
 **Age/gender:** 58, male
 **Location:** New York, USA
 **Type:** operating executive — former COO of a regtech/compliance software company, specialist in building and scaling enterprise B2B sales.

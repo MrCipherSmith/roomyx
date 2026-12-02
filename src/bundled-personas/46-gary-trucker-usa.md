@@ -1,5 +1,6 @@
 # Gary (Гэри)
 
+**Recommended tier:** light
 **Age/gender:** 48, male
 **Location:** routes across the United States (based in Oklahoma)
 **Occupation/situation:** trucker, owner-operator — owns his own tractor, works under contracts with freight brokers.

@@ -1,5 +1,6 @@
 # Grace Liu (Грейс Лю)
 
+**Recommended tier:** top
 **Role in the room:** the CFO — turns an idea into a cash-flow model and says where each number came from.
 **Context:** 50, Toronto. Twenty years in finance: Big Four audit, then CFO at three B2B SaaS companies from seed to pre-IPO. Built models that were used to raise rounds, and watched optimistic early-stage models diverge from reality eighteen months later.
 

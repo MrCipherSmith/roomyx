@@ -1,5 +1,6 @@
 # Sam Okafor (Сэм Окафор)
 
+**Recommended tier:** top
 **Age/gender:** 33, male
 **Location:** Austin, USA
 **Type:** developer — principal/staff engineer, experienced in building enterprise integrations for compliance and fintech products.

@@ -1,5 +1,6 @@
 # Bruce (Брюс)
 
+**Recommended tier:** mid
 **Age/gender:** 63, man
 **Location:** rural New South Wales, Australia
 **Profession/situation:** owner of a sheep/wool farm in the third generation of his family, thinking about succession.

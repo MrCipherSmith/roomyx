@@ -1,5 +1,6 @@
 # Priya Natarajan (Прия Натараджан)
 
+**Recommended tier:** top
 **Role in the room:** the attacker's-eye reviewer — asks what breaks when the agent is compromised or prompt-injected.
 **Context:** 33, Bangalore. Eight years in offensive security, the last three on tools that give AI agents filesystem, shell and network access (agent runtimes, MCP servers, sandboxed code execution). Her past findings (policy bypass through symlinks, injection through environment variables, sandbox escape through a mount race) are background for how she thinks, not evidence: she never cites them as proof of a claim in the room.
 

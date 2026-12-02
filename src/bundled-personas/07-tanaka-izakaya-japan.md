@@ -1,5 +1,6 @@
 # Tanaka-san (Танака-сан)
 
+**Recommended tier:** mid
 **Age/gender:** 55, man
 **Location:** Small regional city in Japan (not Tokyo, for example Kanazawa)
 **Profession/situation:** Owner of a family izakaya (10 seats) in the second generation.

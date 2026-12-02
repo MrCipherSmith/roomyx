@@ -1,5 +1,6 @@
 # Victoria (Виктория)
 
+**Recommended tier:** top
 **Age/gender:** 29, woman
 **Location:** New York, USA
 **Profession/situation:** Associate at a mid-sized private equity firm, 80-hour weeks, bonus tied to deal closings.

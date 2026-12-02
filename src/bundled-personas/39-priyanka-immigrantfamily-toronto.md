@@ -1,5 +1,6 @@
 # Priyanka (Приянка)
 
+**Recommended tier:** light
 **Age/gender:** 40, woman
 **Location:** Toronto, Canada (parents remained in Pune, India)
 **Profession/situation:** IT project manager, immigrated to Canada 12 years ago, only child in the family, coordinates her parents' lives remotely.

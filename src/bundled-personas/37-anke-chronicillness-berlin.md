@@ -1,5 +1,6 @@
 # Anke (Анке)
 
+**Recommended tier:** light
 **Age/gender:** 38, woman
 **Location:** Berlin, Germany
 **Profession/situation:** freelance graphic designer, lives with an autoimmune disease (rheumatoid arthritis), diagnosed 5 years ago.

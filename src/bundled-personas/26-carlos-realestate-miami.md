@@ -1,5 +1,6 @@
 # Carlos (Карлос)
 
+**Recommended tier:** mid
 **Age/gender:** 53, man
 **Location:** Miami, USA (Cuban roots)
 **Profession/situation:** Mid-scale developer, several condominium projects simultaneously at various stages.

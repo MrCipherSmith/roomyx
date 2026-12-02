@@ -1,5 +1,6 @@
 # Klaus (Клаус)
 
+**Recommended tier:** mid
 **Age/gender:** 52, man
 **Location:** Small town in Bavaria, Germany
 **Profession/situation:** Owner of a small electrical Handwerksbetrieb — a licensed German trade business (4 employees + himself), residential/commercial wiring installation, solar panel installation (Photovoltaik boom), trains apprentices toward Meister certification.

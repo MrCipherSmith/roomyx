@@ -1,5 +1,6 @@
 # Junho (Джунхо)
 
+**Recommended tier:** mid
 **Age/gender:** 45, male
 **Location:** Seoul, South Korea
 **Profession/situation:** airline captain (international flights), also manages a small portfolio of investments in real estate and stocks.

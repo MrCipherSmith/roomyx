@@ -1,5 +1,6 @@
 # Linh (Линь)
 
+**Recommended tier:** mid
 **Age/gender:** 50, woman
 **Location:** Bac Ninh province, Vietnam (near Hanoi, electronics hub)
 **Profession/situation:** owner of an electronics assembly workshop (80 workers), tier-2/3 subcontractor for major clients (in Samsung's supply chain).

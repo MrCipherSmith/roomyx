@@ -1,5 +1,6 @@
 # Kenji Watanabe (Кэндзи Ватанабэ)
 
+**Recommended tier:** top
 **Age/gender:** 52, male
 **Location:** Tokyo, Japan
 **Type:** industry expert turned founder of a vertical SaaS after 25 years in the industry he's now automating.
