@@ -5,7 +5,7 @@ import { loadRoomLog } from "../log/store";
 import { renderTranscript } from "../log/transcript";
 import { createRoomLog, parseRoster } from "../log/write";
 import { ArgError } from "./args";
-import { REGISTRY_FLAG, defaultRegistryPath, servingRoomFor } from "./shared";
+import { REGISTRY_FLAG, registryPathForLog, servingRoomFor } from "./shared";
 import type { Command } from "./shared";
 
 export const roomNew: Command = {
@@ -16,6 +16,7 @@ export const roomNew: Command = {
     goal: { type: "string", describe: "Required. What the room is for, in one sentence" },
     criteria: { type: "string", describe: "Success criteria, stored in the goal contract" },
     roster: { type: "string", describe: "Participants, as id:Name,id2:Name2" },
+    threshold: { type: "string", describe: "Score threshold as pass or pass/fail, e.g. 80 or 80/60 (default: none)" },
   },
   run: async ({ positionals, flags }) => {
     const path = positionals[0];
@@ -29,11 +30,27 @@ export const roomNew: Command = {
       goalStatement,
       criteria: typeof flags.criteria === "string" ? flags.criteria : undefined,
       roster: typeof flags.roster === "string" ? parseRoster(flags.roster) : [],
+      threshold: parseThreshold(flags.threshold),
     });
     console.log(`Created ${absolute}`);
     console.log(`serve it with \`roomyx serve ${path}\``);
   },
 };
+
+/**
+ * No flag means no threshold, written as zeros — the form the client already
+ * reads as "states none". A default of 60/80 used to be written silently, and a
+ * report writer later quoted it as the room's bar though nobody had set it.
+ */
+function parseThreshold(value: unknown): { fail_below: number; pass_at_or_above: number } {
+  if (value === undefined) return { fail_below: 0, pass_at_or_above: 0 };
+  const match = typeof value === "string" ? /^\s*(\d+(?:\.\d+)?)\s*(?:\/\s*(\d+(?:\.\d+)?))?\s*$/.exec(value) : null;
+  if (!match) throw new ArgError("--threshold takes pass or pass/fail, e.g. 80 or 80/60.");
+  const pass = Number(match[1]);
+  const fail = match[2] === undefined ? 0 : Number(match[2]);
+  if (fail > pass) throw new ArgError("--threshold: the fail bound cannot be above the pass bound.");
+  return { fail_below: fail, pass_at_or_above: pass };
+}
 
 export const roomDelta: Command = {
   usage: "roomyx room delta <logPath> --for <agentId> [flags]",
@@ -51,7 +68,7 @@ export const roomDelta: Command = {
     const agentId = flags.for;
     if (typeof agentId !== "string" || agentId === "") throw new ArgError("Missing --for <agentId>.");
     const absolute = resolve(path);
-    const registryPath = resolve(typeof flags.registry === "string" ? flags.registry : defaultRegistryPath());
+    const registryPath = resolve(typeof flags.registry === "string" ? flags.registry : registryPathForLog(absolute));
     const room = await servingRoomFor(absolute, registryPath);
     const args: Record<string, unknown> = { agent_id: agentId };
     if (typeof flags.since === "number") args.since_seq = flags.since;
@@ -98,7 +115,7 @@ export const roomCommands: Command = {
     const path = positionals[0];
     if (!path) throw new ArgError("Missing <logPath>.");
     const absolute = resolve(path);
-    const registryPath = resolve(typeof flags.registry === "string" ? flags.registry : defaultRegistryPath());
+    const registryPath = resolve(typeof flags.registry === "string" ? flags.registry : registryPathForLog(absolute));
     const room = await servingRoomFor(absolute, registryPath);
     console.log(JSON.stringify(await callRoomTool(room, "room.get_pending_owner_commands", {}), null, 2));
   },
@@ -116,7 +133,7 @@ export const roomAck: Command = {
     if (!path) throw new ArgError("Missing <logPath>.");
     if (!id) throw new ArgError("Missing <commandId>. `roomyx room commands <logPath>` lists them.");
     const absolute = resolve(path);
-    const registryPath = resolve(typeof flags.registry === "string" ? flags.registry : defaultRegistryPath());
+    const registryPath = resolve(typeof flags.registry === "string" ? flags.registry : registryPathForLog(absolute));
     const room = await servingRoomFor(absolute, registryPath);
     console.log(JSON.stringify(await callRoomTool(room, "room.ack_owner_command", { id }), null, 2));
   },

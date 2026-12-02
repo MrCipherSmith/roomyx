@@ -9,7 +9,7 @@ import { LogWriteError } from "../log/write";
 import type { MessageEnvelope } from "../log/types";
 import { ArgError } from "./args";
 import type { FlagValues } from "./args";
-import { REGISTRY_FLAG, defaultRegistryPath } from "./shared";
+import { REGISTRY_FLAG, registryPathForLog } from "./shared";
 import type { Command } from "./shared";
 
 /**
@@ -202,7 +202,7 @@ export const roomAppend: Command = {
     // Absolute, because the lease lives beside the registry and this process's
     // cwd is not the next process's: a relative `--registry` made the lease
     // land in a different directory depending on where the command was run.
-    const absoluteRegistry = resolve(typeof flags.registry === "string" ? flags.registry : defaultRegistryPath());
+    const absoluteRegistry = resolve(typeof flags.registry === "string" ? flags.registry : registryPathForLog(absolute));
     const leasePath = writerLeasePathFor(absoluteRegistry, absolute);
 
     // Across BOTH lists: an entry whose first probe timed out is `unconfirmed`,

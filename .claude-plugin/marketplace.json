@@ -1,0 +1,14 @@
+{
+  "name": "roomyx",
+  "owner": { "name": "MrCipherSmith", "url": "https://github.com/MrCipherSmith" },
+  "metadata": {
+    "description": "roomyx: rooms of persona subagents that debate toward a goal, with a live terminal view."
+  },
+  "plugins": [
+    {
+      "name": "roomyx",
+      "source": "./plugin",
+      "description": "Run a room of persona subagents that debate toward a stated goal, then produce a closing report."
+    }
+  ]
+}

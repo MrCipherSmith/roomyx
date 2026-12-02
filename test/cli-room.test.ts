@@ -273,7 +273,7 @@ describe("roomyx room append", () => {
   test("an edit is appended through --json and folds into the state (D-20)", async () => {
     dir = mkdtempSync(join(tmpdir(), "roomyx-append-edit-"));
     const log = join(dir, "room.jsonl");
-    await run(["room", "new", log, "--goal", "Pick a database", "--roster", "a:A"]);
+    await run(["room", "new", log, "--goal", "Pick a database", "--roster", "a:A", "--threshold", "80/60"]);
 
     const envelope = JSON.stringify({
       from: "owner",
@@ -394,5 +394,20 @@ describe("roomyx room append --read-through (D-21)", () => {
     const refused = await run(["room", "append", log, "--many"], undefined, { stdin: batch });
     expect(refused.code).toBe(1);
     expect(readFileSync(log, "utf8")).toBe(before);
+  }, 20000);
+});
+
+describe("roomyx room new --threshold", () => {
+  test("writes no threshold unless one is given, and parses pass/fail", async () => {
+    dir = mkdtempSync(join(tmpdir(), "roomyx-threshold-"));
+    const bare = join(dir, "bare.jsonl");
+    const set = join(dir, "set.jsonl");
+    expect((await run(["room", "new", bare, "--goal", "g"])).code).toBe(0);
+    expect((await run(["room", "new", set, "--goal", "g", "--threshold", "75/50"])).code).toBe(0);
+    const header = (p: string) => JSON.parse(readFileSync(p, "utf8").split("\n")[0] as string);
+    expect(header(bare).goal_contract.threshold).toEqual({ fail_below: 0, pass_at_or_above: 0 });
+    expect(header(set).goal_contract.threshold).toEqual({ fail_below: 50, pass_at_or_above: 75 });
+    const bad = await run(["room", "new", join(dir, "bad.jsonl"), "--goal", "g", "--threshold", "50/75"]);
+    expect(bad.code).not.toBe(0);
   }, 20000);
 });

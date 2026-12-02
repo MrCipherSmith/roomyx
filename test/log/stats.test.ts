@@ -187,3 +187,19 @@ describe("roomyx room stats / transcript", () => {
     expect(stdout).toContain("room transcript");
   });
 });
+
+describe("computeRoomStats votes in markdown", () => {
+  test("counts **Vote:**, *Vote:* and *Vote.* lines, and ignores a bare 'vote.' in prose", () => {
+    const { state, messages } = loadRoomLog(
+      makeRoom([
+        { from: "ana", body: "**Vote:** back, confidence high" },
+        { from: "ana", body: "*Vote:* reserve · *confidence:* medium" },
+        { from: "bo", body: "*Vote.* Back, with medium confidence." },
+        { from: "bo", body: "I will cast my vote. Back to the numbers: nothing changes." },
+      ]),
+    );
+    const stats = computeRoomStats(messages, state.roster);
+    expect(stats.participants.find((p) => p.id === "ana")!.votes).toEqual({ back: 1, against: 0, reserve: 1, other: 0 });
+    expect(stats.participants.find((p) => p.id === "bo")!.votes).toEqual({ back: 1, against: 0, reserve: 0, other: 0 });
+  });
+});

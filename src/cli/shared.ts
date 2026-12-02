@@ -1,4 +1,5 @@
-import { join } from "node:path";
+import { existsSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { createServerShutdown } from "../server/shutdown";
 import { findRoomServing, listRoomsWithLiveness } from "../installer/registry";
 import { ArgError } from "./args";
@@ -6,6 +7,26 @@ import type { FlagSpecs, ParsedArgs } from "./args";
 
 export function defaultRegistryPath(): string {
   return join(process.cwd(), ".roomyx", "rooms", "registry.json");
+}
+
+/**
+ * The registry for a given room log: the nearest `.roomyx/` at or above the
+ * log's directory, else the working directory's.
+ *
+ * Commands that take a log path resolve the registry from the log rather than
+ * from where they happen to run. A dispatcher serves a room from the project,
+ * and a participant subagent runs `room delta` from wherever its shell starts;
+ * with a cwd-only registry the participant read a different (empty) registry
+ * and was told the live room was not running.
+ */
+export function registryPathForLog(logPath: string): string {
+  let dir = dirname(resolve(logPath));
+  for (;;) {
+    if (existsSync(join(dir, ".roomyx"))) return join(dir, ".roomyx", "rooms", "registry.json");
+    const parent = dirname(dir);
+    if (parent === dir) return defaultRegistryPath();
+    dir = parent;
+  }
 }
 
 export function defaultConfigPath(): string {
@@ -20,7 +41,10 @@ export function bundledPersonasPath(): string {
   return join(import.meta.dir, "..", "bundled-personas");
 }
 
-export const REGISTRY_FLAG = { type: "string", describe: "Registry file (default .roomyx/rooms/registry.json)" } as const;
+export const REGISTRY_FLAG = {
+  type: "string",
+  describe: "Registry file (default .roomyx/rooms/registry.json; commands given a log use the nearest .roomyx/ above it)",
+} as const;
 
 /**
  * Wires the signals. The shutdown itself lives in `../server/shutdown`, where a

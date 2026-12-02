@@ -1,0 +1,26 @@
+{
+  "name": "roomyx",
+  "displayName": "roomyx",
+  "version": "0.13.0",
+  "description": "Run a room of persona subagents that debate toward a stated goal: one dispatcher, an append-only log, a shared protocol, a model poll per group, a live terminal view, and a closing report.",
+  "author": {
+    "name": "MrCipherSmith",
+    "url": "https://github.com/MrCipherSmith"
+  },
+  "homepage": "https://github.com/MrCipherSmith/roomyx#readme",
+  "repository": "https://github.com/MrCipherSmith/roomyx",
+  "license": "MIT",
+  "keywords": [
+    "multi-agent",
+    "personas",
+    "subagents",
+    "debate",
+    "review",
+    "brainstorm"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/MrCipherSmith/roomyx#readme",
+  "supportUrl": "https://github.com/MrCipherSmith/roomyx/issues",
+  "privacyPolicyUrl": "https://github.com/MrCipherSmith/roomyx/blob/main/docs/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/MrCipherSmith/roomyx/blob/main/docs/TERMS.md"
+}

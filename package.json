@@ -1,6 +1,6 @@
 {
   "name": "@mrciphersmith/roomyx",
-  "version": "0.12.5",
+  "version": "0.13.0",
   "description": "MCP server + terminal UI for startup-room: live room status, chat, per-agent modal, an installable room registry, and skill-sync.",
   "publishConfig": {
     "access": "public"
@@ -39,10 +39,11 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test",
     "check:changelog": "bun scripts/check-changelog.ts",
-    "check": "bun run lint && bun run typecheck && bun test && bun run check:changelog",
+    "check": "bun run lint && bun run typecheck && bun test && bun run check:changelog && bun run check:plugin",
     "soak": "bun scripts/soak.ts",
     "fuzz": "bun scripts/fuzz-log.ts",
-    "replay": "bun scripts/replay.ts"
+    "replay": "bun scripts/replay.ts",
+    "check:plugin": "bun scripts/build-plugin.ts --check"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
